@@ -223,22 +223,6 @@ input[type=range]{width:100%;accent-color:var(--accent);height:20px;cursor:point
 .diag-note{margin-top:18px}
 .diag-note b{display:block;font-family:var(--font-m);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ember);margin-bottom:5px}
 .diag-note p{font-size:12px;color:var(--muted);max-width:78ch}
-#inside{display:none;background:linear-gradient(180deg,transparent,rgba(255,176,58,.05) 35%,transparent)}
-#inside.on{display:block}
-#inside .sec-head{text-align:center;margin-bottom:clamp(30px,4.5vw,50px)}
-#inside .eyebrow{justify-content:center}
-#inside .lede{margin:0 auto}
-.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3.4vw,32px);max-width:660px;margin:0 auto;align-items:start;justify-content:center}
-.shot{margin:0;opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.shot.in{opacity:1;transform:none}
-.device-frame{position:relative;background:linear-gradient(165deg,#332C4C,#1D1830);border:1px solid var(--accent-line);border-radius:30px;padding:20px 9px 12px;box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);transition:border-color .25s,box-shadow .25s,transform .25s}
-.shot:hover .device-frame{border-color:var(--accent);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 26px var(--accent-glow);transform:translateY(-3px)}
-.device-frame::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:46px;height:4px;border-radius:4px;background:rgba(0,0,0,.5)}
-.device-frame::after{content:"";position:absolute;right:-2px;top:72px;width:2px;height:34px;border-radius:2px;background:rgba(238,61,143,.35)}
-.device-screen{border-radius:20px;overflow:hidden;background:#191524;border:1px solid rgba(139,124,246,.18)}
-.device-screen img{display:block;width:100%;height:auto}
-.shot figcaption{font-family:var(--font-d);font-style:italic;font-size:15.5px;color:var(--text);text-align:center;padding:14px 6px 0}
-.shot figcaption small{display:block;font-family:var(--font-b);font-style:normal;font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.01em}
 #shelf{background:linear-gradient(180deg,transparent,rgba(57,198,192,.04) 30%,transparent)}
 .shelf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 .shelf{background:var(--surface);border:1px solid var(--accent-soft);border-radius:20px;padding:22px;transition:transform .22s,border-color .22s}
@@ -251,6 +235,23 @@ input[type=range]{width:100%;accent-color:var(--accent);height:20px;cursor:point
 .how .n{font-family:var(--font-d);font-style:italic;font-size:26px;line-height:1;background:linear-gradient(120deg,var(--accent),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent;flex:none}
 .how b{display:block;font-size:14px;margin-bottom:3px}
 .how p{font-size:12.5px;color:var(--muted)}
+/* real screenshots: a later visual payoff, narrower so height stays graceful */
+#inside{display:none;background:linear-gradient(180deg,transparent,rgba(255,176,58,.05) 35%,transparent)}
+#inside.on{display:block}
+#inside .sec-head{text-align:center;margin-bottom:clamp(28px,4vw,44px)}
+#inside .eyebrow{justify-content:center}
+#inside .lede{margin:0 auto}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,28px);max-width:560px;margin:0 auto;align-items:start;justify-content:center}
+.shot{margin:0;opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.shot.in{opacity:1;transform:none}
+.device-frame{position:relative;background:linear-gradient(165deg,#332C4C,#1D1830);border:1px solid var(--accent-line);border-radius:28px;padding:18px 8px 11px;box-shadow:0 24px 56px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);transition:border-color .25s,box-shadow .25s,transform .25s}
+.shot:hover .device-frame{border-color:var(--accent);box-shadow:0 28px 64px rgba(0,0,0,.55),0 0 24px var(--accent-glow);transform:translateY(-3px)}
+.device-frame::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:42px;height:4px;border-radius:4px;background:rgba(0,0,0,.5)}
+.device-frame::after{content:"";position:absolute;right:-2px;top:66px;width:2px;height:30px;border-radius:2px;background:rgba(238,61,143,.35)}
+.device-screen{border-radius:19px;overflow:hidden;background:#191524;border:1px solid rgba(139,124,246,.18)}
+.device-screen img{display:block;width:100%;height:auto}
+.shot figcaption{font-family:var(--font-d);font-style:italic;font-size:15px;color:var(--text);text-align:center;padding:13px 6px 0}
+.shot figcaption small{display:block;font-family:var(--font-b);font-style:normal;font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.01em}
 .plat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
 .plat{background:var(--surface);border:1px solid var(--accent-soft);border-radius:22px;padding:24px;position:relative;overflow:hidden}
 .plat::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:linear-gradient(140deg,var(--accent-line),transparent 40%,transparent 60%,rgba(255,176,58,.3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
@@ -291,7 +292,7 @@ footer a{color:var(--ember);text-decoration:none;font-size:12.5px;font-weight:60
 @keyframes toastOut{to{transform:translateY(10px);opacity:0}}
 @media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
 @media (max-width:760px){nav.spy a:nth-child(-n+3){display:none}.brand .sub{display:none}header{gap:10px}}
-@media (max-width:560px){.brand b{font-size:15px}.btn{padding:9px 13px;font-size:12.5px}nav.spy a{padding:7px 7px;font-size:12px}.spec-controls{grid-template-columns:1fr}.sampler .head .seg{width:100%}.tate{gap:calc(var(--sl,1.9)*7px);padding:16px}#toTop{right:12px;bottom:12px}#calmBtn .lbl{display:none}.device-frame{border-radius:22px;padding:15px 6px 9px}.device-frame::before{width:34px;height:3px;top:6px}.device-screen{border-radius:15px}.shot figcaption{font-size:13.5px}}
+@media (max-width:560px){.brand b{font-size:15px}.btn{padding:9px 13px;font-size:12.5px}nav.spy a{padding:7px 7px;font-size:12px}.spec-controls{grid-template-columns:1fr}.sampler .head .seg{width:100%}.tate{gap:calc(var(--sl,1.9)*7px);padding:16px}#toTop{right:12px;bottom:12px}#calmBtn .lbl{display:none}.device-frame{border-radius:22px;padding:14px 6px 8px}.device-frame::before{width:32px;height:3px;top:6px}.device-screen{border-radius:15px}.shot figcaption{font-size:13px}}
 </style>
 </head>
 <body>
@@ -313,8 +314,8 @@ footer a{color:var(--ember);text-decoration:none;font-size:12.5px;font-weight:60
   <nav class="spy" aria-label="Sections">
     <a href="#features" data-spy="features">Features</a>
     <a href="#type" data-spy="type">Typography</a>
-    <a href="#inside" data-spy="inside" id="navInside" hidden>Inside</a>
     <a href="#shelf" data-spy="shelf">Extras</a>
+    <a href="#inside" data-spy="inside" id="navInside" hidden>Inside</a>
     <a href="#platforms" data-spy="platforms">Platforms</a>
     <a href="#faq" data-spy="faq">FAQ</a>
   </nav>
@@ -454,6 +455,26 @@ footer a{color:var(--ember);text-decoration:none;font-size:12.5px;font-weight:60
   </div>
 </section>
 
+<section id="shelf">
+  <div class="sec-head" data-reveal>
+    <p class="eyebrow">Extras &amp; customization · 仕立て</p>
+    <h2>Your books, your marks, your light</h2>
+    <p class="lede">The reading stays pure; everything around it is yours to arrange. Bookmarks, search, illustrations, themes, backgrounds and type — the extras that make the book feel like your copy.</p>
+  </div>
+  <div class="shelf-grid">
+    <article class="shelf" data-reveal><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M7 3.6h10v16.8L12 16.6l-5 3.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>Bookmarks that stay put</h3><p>Mark favorite passages and return to your place exactly where you left off simply by opening the book.</p></article>
+    <article class="shelf" data-reveal style="--d:60ms"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><h3>Search inside any book</h3><p>Find a word or phrase across the whole volume and jump straight to the matching page.</p></article>
+    <article class="shelf" data-reveal style="--d:120ms"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.8" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 17l5-4.5 3.5 3 3-2.5 3.5 3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><h3>Illustration gallery</h3><p>Every illustration in a volume is collected in one gallery; tapping an image opens the exact page it appears on.</p></article>
+    <article class="shelf" data-reveal style="--d:180ms"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" opacity=".5"/></svg></span><h3>Themes &amp; page colors</h3><p>Page colors follow your selected theme — light, dark, or a dozen other elegant themes that fit your taste — so the light always suits the hour.</p></article>
+    <article class="shelf" data-reveal style="--d:240ms"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="3" y="6" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 3.5h12a2 2 0 0 1 2 2v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></svg></span><h3>Your own background images</h3><p>Set your own pictures behind the paper. The page becomes a place you chose, not a default you inherited.</p></article>
+    <article class="shelf" data-reveal style="--d:300ms"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M3 18l4-10 4 10M4.6 14h4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 18l3-7 3 7M15.2 15.4h3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></svg></span><h3>Type comfort</h3><p>Font size and line spacing tune to your eyes and your device, so long sessions stay comfortable deep into the night.</p></article>
+  </div>
+  <div class="how">
+    <div class="step" data-reveal><span class="n">1</span><div><b>Bring your own EPUBs</b><p>Transfer your Japanese EPUB files to CandleReader's app data directory, or select them in the app. They appear on your shelf.</p></div></div>
+    <div class="step" data-reveal style="--d:90ms"><span class="n">2</span><div><b>Open, and keep reading</b><p>The layout settles into tategaki or yokogaki by language; a tap on an unfamiliar word gives a quiet gloss and returns you to the sentence — the story never waits.</p></div></div>
+  </div>
+</section>
+
 <section id="inside" aria-label="Screenshots from the real app">
   <div class="sec-head" data-reveal>
     <p class="eyebrow">Inside CandleReader · 実機</p>
@@ -477,26 +498,6 @@ footer a{color:var(--ember);text-decoration:none;font-size:12.5px;font-weight:60
       </div>
       <figcaption>Your personal library<small>every volume you own, exactly where you left it</small></figcaption>
     </figure>
-  </div>
-</section>
-
-<section id="shelf">
-  <div class="sec-head" data-reveal>
-    <p class="eyebrow">Extras &amp; customization · 仕立て</p>
-    <h2>Your books, your marks, your light</h2>
-    <p class="lede">The reading stays pure; everything around it is yours to arrange. Bookmarks, search, illustrations, themes, backgrounds and type — the extras that make the book feel like your copy.</p>
-  </div>
-  <div class="shelf-grid">
-    <article class="shelf" data-reveal><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M7 3.6h10v16.8L12 16.6l-5 3.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>Bookmarks that stay put</h3><p>Mark favorite passages and return to your place exactly where you left off simply by opening the book.</p></article>
-    <article class="shelf" data-reveal style="--d:60ms"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><h3>Search inside any book</h3><p>Find a word or phrase across the whole volume and jump straight to the matching page.</p></article>
-    <article class="shelf" data-reveal style="--d:120ms"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.8" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 17l5-4.5 3.5 3 3-2.5 3.5 3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><h3>Illustration gallery</h3><p>Every illustration in a volume is collected in one gallery; tapping an image opens the exact page it appears on.</p></article>
-    <article class="shelf" data-reveal style="--d:180ms"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" opacity=".5"/></svg></span><h3>Themes &amp; page colors</h3><p>Page colors follow your selected theme — light, dark, or a dozen other elegant themes that fit your taste — so the light always suits the hour.</p></article>
-    <article class="shelf" data-reveal style="--d:240ms"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="3" y="6" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 3.5h12a2 2 0 0 1 2 2v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></svg></span><h3>Your own background images</h3><p>Set your own pictures behind the paper. The page becomes a place you chose, not a default you inherited.</p></article>
-    <article class="shelf" data-reveal style="--d:300ms"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M3 18l4-10 4 10M4.6 14h4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 18l3-7 3 7M15.2 15.4h3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></svg></span><h3>Type comfort</h3><p>Font size and line spacing tune to your eyes and your device, so long sessions stay comfortable deep into the night.</p></article>
-  </div>
-  <div class="how">
-    <div class="step" data-reveal><span class="n">1</span><div><b>Bring your own EPUBs</b><p>Transfer your Japanese EPUB files to CandleReader's app data directory, or select them in the app. They appear on your shelf.</p></div></div>
-    <div class="step" data-reveal style="--d:90ms"><span class="n">2</span><div><b>Open, and keep reading</b><p>The layout settles into tategaki or yokogaki by language; a tap on an unfamiliar word gives a quiet gloss and returns you to the sentence — the story never waits.</p></div></div>
   </div>
 </section>
 
@@ -598,7 +599,6 @@ const PRESETS={
  papermorning:{theme:'paper',font:18,lh:1.8},
  sakuradusk:{theme:'sakura',font:17,lh:2.0}
 };
-/* relative first so local file previews and branch previews work; root-absolute kept as fallback */
 const SHOT_SOURCES={
  dict:['image_dict.png','/image_dict.png'],
  lib:['image_library.png','image_librart.png','/image_library.png','/image_librart.png']
@@ -751,7 +751,7 @@ function init(){
     document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
     const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){
       document.querySelectorAll('nav.spy a').forEach(a=>a.classList.toggle('on',a.dataset.spy===x.target.id));}}),{rootMargin:'-40% 0px -55% 0px'});
-    ['features','type','inside','shelf','platforms','faq'].forEach(id=>spy.observe($(id)));
+    ['features','type','shelf','inside','platforms','faq'].forEach(id=>spy.observe($(id)));
   }else document.querySelectorAll('[data-reveal]').forEach(el=>el.classList.add('in'));
   let tick=false;
   window.addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{onScroll();tick=false;});},{passive:true});
