@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CandleReader — Japanese EPUBs, read by candlelight</title>
+<meta name="description" content="CandleReader is a stylish, distraction-free Japanese EPUB reader built for reading, not studying: automatic furigana, a quiet tap-to-dictionary, and language-aware tategaki / yokogaki that keep you inside the story. 100% offline and private. Android & Windows.">
+<meta name="theme-color" content="#14111C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CandleReader — Japanese EPUBs, read by candlelight">
+<meta property="og:description" content="A stylish, distraction-free Japanese EPUB reader built for reading, not studying. Automatic furigana, quiet tap-to-dictionary, language-aware tategaki. 100% offline & private.">
+<meta property="og:site_name" content="CandleReader">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CandleReader — Japanese EPUBs, read by candlelight">
+<meta name="twitter:description" content="A stylish, distraction-free Japanese EPUB reader built for reading, not studying. 100% offline & private.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CandleReader","applicationCategory":"BooksApplication","operatingSystem":"Android, Windows","description":"Stylish, distraction-free Japanese EPUB reader with automatic furigana, tap-to-dictionary and language-aware tategaki / yokogaki. 100% offline and private.","offers":{"@type":"Offer","price":"6.99","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"DucknGoose"}}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.7C13.8 4.7 14.5 5.6 14.5 6.9A2.5 2.5 0 1 1 9.5 6.9C9.5 5.6 10.2 4.7 12 2.7Z' fill='%23EE3D8F'/%3E%3Crect x='8.9' y='11.6' width='6.2' height='8.8' rx='1.2' fill='none' stroke='%23FFB03A' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14111C; --ink2:#1B1726; --surface:#221D31; --surface2:#2A2440; --overlay:#322B4A;
+  --paper:#F4EDE2; --text:#EFEAF6; --muted:#A79FBE; --slate:#8A8FA6;
+  --accent:#EE3D8F; --ember:#FFB03A; --crimson:#E8465F; --violet:#8B7CF6; --teal:#39C6C0;
+  --success:#46D39A; --warning:#FFB03A; --danger:#FF5470;
+  --dict-bg:#F8F1E4; --dict-line:#D9C9AC; --dict-ink:#3A3226; --dict-red:#C62828; --dict-sub:#7A5C39; --dict-mut:#8A7A63;
+  --accent-soft:rgba(238,61,143,.16); --accent-glow:rgba(238,61,143,.5); --accent-line:rgba(238,61,143,.32);
+  --header-h:64px;
+  --font-d:"Fraunces",Georgia,serif; --font-b:"Inter",system-ui,sans-serif;
+  --font-m:"JetBrains Mono",ui-monospace,monospace;
+  --font-j:"Zen Kaku Gothic New","Inter",sans-serif; --font-min:"Noto Serif JP",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--font-b);font-size:15.5px;line-height:1.6;overflow-x:hidden;padding-top:var(--header-h);
+  background-image:radial-gradient(1100px 520px at 85% -5%,rgba(139,124,246,.10),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(238,61,143,.07),transparent 55%),linear-gradient(180deg,#161221 0%,#14111C 40%,#171224 100%)}
+::selection{background:var(--accent);color:#1B1020}
+:focus-visible{outline:2px solid var(--ember);outline-offset:2px;border-radius:6px}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--overlay);color:var(--text);border:1px solid var(--accent-line);border-radius:10px;padding:9px 16px;font:600 13px var(--font-b);text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#1B1726;border-radius:8px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--crimson));border-radius:8px;border:2px solid #1B1726}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--ember),var(--accent))}
+*{scrollbar-width:thin;scrollbar-color:#C22E74 #1B1726}
+body::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.05;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob-wrap{position:absolute;will-change:transform}
+.blob{border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 26s ease-in-out infinite alternate}
+.bw1{top:-160px;right:-120px}.bw1 .blob{width:560px;height:560px;background:radial-gradient(circle at 35% 35%,rgba(238,61,143,.34),rgba(232,70,95,.12) 55%,transparent 72%)}
+.bw2{top:34%;left:-200px}.bw2 .blob{width:520px;height:520px;background:radial-gradient(circle at 60% 40%,rgba(255,176,58,.20),rgba(238,61,143,.08) 55%,transparent 72%);animation-delay:-9s}
+.bw3{bottom:-220px;right:16%}.bw3 .blob{width:640px;height:640px;background:radial-gradient(circle at 50% 50%,rgba(139,124,246,.20),rgba(57,198,192,.06) 55%,transparent 72%);animation-delay:-17s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-60px,50px) scale(1.12)}}
+#embers{position:absolute;inset:0}
+#embers span{position:absolute;bottom:-10px;border-radius:50%;animation:emberRise linear infinite;will-change:transform,opacity;opacity:0}
+@keyframes emberRise{0%{transform:translateY(0) translateX(0);opacity:0}8%{opacity:.75}55%{opacity:.45;transform:translateY(-55vh) translateX(18px)}100%{transform:translateY(-108vh) translateX(-12px);opacity:0}}
+@keyframes flick{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.07) translateY(-.4px)}}
+.brand svg{animation:flick 3.4s ease-in-out infinite;transform-origin:50% 90%}
+body.calm #embers span{animation-play-state:paused;opacity:0}
+body.calm .blob{animation-play-state:paused}
+body.calm .brand svg{animation:none}
+@media (prefers-reduced-motion:reduce){#embers,.blob,.brand svg{animation:none!important}*{transition:none!important}}
+header{position:fixed;top:0;left:0;right:0;height:var(--header-h);z-index:100;display:flex;align-items:center;gap:14px;padding:0 clamp(14px,3vw,34px);background:rgba(20,17,28,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent-line) 22%,rgba(255,176,58,.4) 55%,var(--accent-line) 80%,transparent)}
+#scrollProg{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--ember));box-shadow:0 0 8px var(--accent-glow);z-index:2}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand svg{color:var(--accent);filter:drop-shadow(0 0 6px var(--accent-glow))}
+.brand b{font-family:var(--font-d);font-weight:600;font-size:18px}
+.brand .sub{font-family:var(--font-m);font-size:10.5px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;border-left:1px solid var(--accent-soft);padding-left:10px}
+nav.spy{display:flex;gap:2px;margin-left:auto}
+nav.spy a{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;padding:7px 11px;border-radius:9px;transition:color .2s,background .2s;position:relative}
+nav.spy a:hover{color:var(--text);background:rgba(238,61,143,.08)}
+nav.spy a.on{color:var(--ember)}
+nav.spy a.on::after{content:"";position:absolute;left:11px;right:11px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--ember))}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-b);font-weight:600;font-size:13.5px;border:none;border-radius:12px;padding:10px 18px;cursor:pointer;text-decoration:none;transition:transform .18s,box-shadow .18s,filter .18s,background .18s;white-space:nowrap}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn-p{background:linear-gradient(120deg,var(--accent),var(--crimson));color:#FFF3F8;box-shadow:0 4px 18px rgba(238,61,143,.3)}
+.btn-p:hover{filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 8px 26px var(--accent-glow)}
+.btn-s{background:var(--surface);color:var(--text);border:1px solid var(--accent-line)}
+.btn-s:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.btn-g{background:transparent;color:var(--muted);border:1px solid rgba(167,159,190,.25)}
+.btn-g:hover{color:var(--text);border-color:var(--muted)}
+.btn-sm{padding:7px 13px;font-size:12.5px;border-radius:10px}
+#calmBtn.on{color:var(--ember);border-color:rgba(255,176,58,.45);box-shadow:0 0 12px rgba(255,176,58,.25)}
+#toTop{position:fixed;right:18px;bottom:18px;z-index:90;width:44px;height:44px;border-radius:50%;border:1px solid var(--accent-line);background:linear-gradient(150deg,var(--surface2),var(--surface));color:var(--ember);font:600 16px var(--font-m);cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s,border-color .2s}
+#toTop.on{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{border-color:var(--accent);box-shadow:0 10px 30px var(--accent-glow)}
+main{position:relative;z-index:2}
+section{max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,92px) clamp(16px,3.5vw,40px);scroll-margin-top:calc(var(--header-h) + 18px)}
+.eyebrow{font-family:var(--font-m);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ember);display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:2px;background:linear-gradient(90deg,var(--accent),var(--ember));border-radius:2px}
+h1{font-family:var(--font-d);font-weight:560;font-size:clamp(2.5rem,5.6vw,4.4rem);line-height:1.06;letter-spacing:-.01em}
+h1 em{font-style:italic;background:linear-gradient(100deg,var(--accent) 10%,var(--crimson) 45%,var(--ember) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:var(--font-d);font-weight:560;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.15;margin-bottom:10px}
+.lede{color:var(--muted);max-width:62ch;font-size:16px}
+.sec-head{margin-bottom:34px}
+.chip{font-family:var(--font-m);font-size:10.5px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;border:1px solid var(--accent-soft);color:var(--muted);background:rgba(238,61,143,.05)}
+.chip.hot{color:var(--ember);border-color:rgba(255,176,58,.3)}
+.chip.ok{color:var(--success);border-color:rgba(70,211,154,.3)}
+.chipbtn{cursor:pointer;transition:all .18s;font-family:var(--font-m)}
+.chipbtn:hover{border-color:var(--accent);color:var(--text)}
+.chipbtn.on{color:var(--ember);border-color:rgba(255,176,58,.5);background:rgba(255,176,58,.08);box-shadow:0 0 10px rgba(255,176,58,.2)}
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+[data-reveal].in{opacity:1;transform:none}
+#hero{padding-top:clamp(40px,6vw,72px)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,4vw,56px);align-items:center}
+.hero-copy .lede{margin:20px 0 26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-note{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+.stage{position:relative;background:linear-gradient(160deg,var(--surface),#1D1830);border:1px solid var(--accent-soft);border-radius:26px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
+.stage::before{content:"";position:absolute;inset:-1px;border-radius:26px;padding:1px;background:linear-gradient(140deg,var(--accent-line),transparent 35%,transparent 65%,rgba(255,176,58,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.stage-cap{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.stage-cap .t{font-family:var(--font-m);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ember)}
+.stage-cap .n{font-size:11px;color:var(--muted)}
+.seg{display:flex;background:var(--ink2);border:1px solid var(--accent-soft);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:none;background:transparent;color:var(--muted);font-family:var(--font-b);font-weight:600;font-size:11.5px;padding:6px 10px;border-radius:7px;cursor:pointer;transition:all .18s}
+.seg button.on{background:linear-gradient(115deg,var(--accent),var(--crimson));color:#FFF3F8;box-shadow:0 2px 10px rgba(238,61,143,.35)}
+.spec-page{border-radius:16px;border:1px solid rgba(139,124,246,.18);overflow:hidden;position:relative;transition:background .3s,color .3s;height:340px}
+.spec-inner{height:100%;overflow:hidden;position:relative;z-index:1}
+.rs[data-theme="night"]{background:#191524;color:#EFEAF6}
+.rs[data-theme="paper"]{background:#F6EFE4;color:#241E33}
+.rs[data-theme="sakura"]{background:#FBEDF2;color:#43303A}
+.hpad{padding:24px;height:100%;overflow:auto;font-family:var(--font-d);font-size:var(--sf,17px);line-height:var(--sl,1.9)}
+.hpad p{margin:0 0 1em}
+.w{background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer;border-bottom:1px dotted rgba(238,61,143,.6);transition:background .15s;display:inline}
+.w:hover{background:rgba(238,61,143,.14)}
+.rs[data-theme="paper"] .w,.rs[data-theme="sakura"] .w{border-bottom-color:rgba(176,52,124,.6)}
+.tate{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:18px;height:100%;overflow:auto;padding:24px}
+.tcol{display:flex;flex-direction:column;align-items:flex-start}
+.vrun{writing-mode:vertical-rl;text-orientation:mixed;font-family:var(--font-min);font-size:var(--sf,17px);line-height:1.55;color:inherit}
+.wv{display:flex;flex-direction:row;align-items:flex-start;gap:3px;background:none;border:none;padding:0;cursor:pointer;color:inherit}
+.vbase{writing-mode:vertical-rl;text-orientation:mixed;font-family:var(--font-min);font-size:var(--sf,17px);line-height:1.55;color:inherit;border-left:1px dotted rgba(238,61,143,.5);transition:background .15s}
+.wv:hover .vbase{background:rgba(238,61,143,.14)}
+.vread{writing-mode:vertical-rl;text-orientation:mixed;font-family:var(--font-j);font-size:calc(var(--sf,17px)*.5);line-height:1.25;color:var(--accent);padding-top:1px}
+.rs[data-theme="paper"] .vbase,.rs[data-theme="sakura"] .vbase{border-left-color:rgba(176,52,124,.5)}
+.rs[data-theme="paper"] .vread,.rs[data-theme="sakura"] .vread{color:#B0347C}
+.spec-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:14px}
+.spec-controls .field{display:flex;flex-direction:column;gap:4px}
+.spec-controls .field>span{font-size:11px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between}
+.spec-controls output{font-family:var(--font-m);color:var(--teal);font-size:10.5px}
+input[type=range]{width:100%;accent-color:var(--accent);height:20px;cursor:pointer;background:transparent}
+.presets{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.presets .pl{font-family:var(--font-m);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.spec-foot{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spec-foot .note{font-size:10.5px;color:var(--muted);flex:1;min-width:180px}
+#features{background:linear-gradient(180deg,transparent,rgba(139,124,246,.05) 30%,transparent)}
+.ethos{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:linear-gradient(120deg,rgba(238,61,143,.14),rgba(232,70,95,.08));border:1px solid var(--accent-line);border-radius:18px;padding:20px 24px;margin-bottom:26px}
+.ethos b{font-family:var(--font-d);font-size:19px;font-weight:600;background:linear-gradient(100deg,var(--accent),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ethos p{flex:1;min-width:260px;font-size:13.5px;color:var(--muted)}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.feat{background:var(--surface);border:1px solid var(--accent-soft);border-radius:20px;padding:22px;transition:transform .22s,border-color .22s,box-shadow .22s;position:relative;overflow:hidden}
+.feat:hover{transform:translateY(-4px);border-color:var(--accent-line);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.feat .fi{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--ember);margin-bottom:14px;transition:color .22s,box-shadow .22s,transform .22s}
+.feat:hover .fi{color:var(--accent);box-shadow:0 0 16px var(--accent-glow);transform:translateY(-1px)}
+.feat h3{font-family:var(--font-d);font-size:18px;font-weight:600;margin-bottom:7px}
+.feat p{font-size:13.5px;color:var(--muted)}
+.feat .jp{position:absolute;right:14px;top:10px;font-family:var(--font-j);font-size:26px;color:rgba(238,61,143,.16);font-weight:700;pointer-events:none}
+.release{margin-top:22px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:linear-gradient(120deg,rgba(139,124,246,.10),rgba(238,61,143,.08));border:1px solid rgba(139,124,246,.3);border-radius:18px;padding:18px 22px}
+.release b{font-family:var(--font-d);font-size:16px}
+.release p{flex:1;min-width:240px;font-size:13px;color:var(--muted)}
+#type{background:linear-gradient(180deg,transparent,rgba(238,61,143,.045) 30%,transparent)}
+.diag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.diag{background:var(--surface);border:1px solid var(--accent-soft);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.diag h3{font-family:var(--font-d);font-size:17.5px;font-weight:600}
+.diag .cap{font-size:12.5px;color:var(--muted)}
+.diag .box{background:var(--ink2);border:1px dashed var(--accent-line);border-radius:14px;padding:16px;position:relative}
+.diag .box.snug{padding:18px 16px;display:flex;justify-content:center;align-items:center}
+.diag .tag{position:absolute;top:-9px;left:12px;font-family:var(--font-m);font-size:9px;letter-spacing:.14em;color:var(--ember);background:var(--surface);padding:1px 8px;border-radius:999px;border:1px solid var(--accent-soft)}
+.ruby-demo{display:flex;gap:26px;align-items:center;justify-content:center}
+.ruby-demo .v{writing-mode:vertical-rl;font-family:var(--font-min);font-size:30px;height:auto;line-height:1.4}
+.ruby-demo rt{font-size:.45em;color:var(--accent)}
+.anatomy{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+.anatomy li{display:flex;align-items:center;gap:8px}
+.anatomy i{width:9px;height:9px;border-radius:3px;flex:none}
+.k-base{background:var(--text)}
+.k-read{background:var(--accent);box-shadow:0 0 6px var(--accent-glow)}
+.dir-demo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dir{border:1px solid rgba(139,124,246,.2);border-radius:10px;padding:10px;position:relative;background:rgba(25,21,36,.6)}
+.dir .cols{display:flex;gap:8px;justify-content:flex-end;height:96px}
+.dir .cols i{width:14px;border-radius:4px;background:linear-gradient(180deg,rgba(238,61,143,.55),rgba(238,61,143,.15))}
+.dir .rows{display:flex;flex-direction:column;gap:8px;height:96px;justify-content:flex-start}
+.dir .rows i{height:12px;border-radius:4px;background:linear-gradient(90deg,rgba(57,198,192,.55),rgba(57,198,192,.15))}
+.dir .arr{position:absolute;font-family:var(--font-m);font-size:10px;color:var(--ember)}
+.dir small{display:block;margin-top:8px;font-family:var(--font-m);font-size:9.5px;color:var(--muted);letter-spacing:.06em}
+.flow{list-style:none;position:relative;padding-left:26px}
+.flow::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--accent),var(--ember))}
+.flow li{position:relative;padding:0 0 16px}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:"";position:absolute;left:-22px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent-glow)}
+.flow li:nth-child(2)::before{background:var(--violet);box-shadow:0 0 8px rgba(139,124,246,.6)}
+.flow li:nth-child(3)::before{background:var(--ember);box-shadow:0 0 8px rgba(255,176,58,.6)}
+.flow b{display:block;font-size:13px}
+.flow span{font-size:12px;color:var(--muted)}
+.sampler{margin-top:22px;background:var(--surface);border:1px solid var(--accent-line);border-radius:22px;padding:22px;position:relative}
+.sampler .head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sampler .head .t{font-family:var(--font-d);font-size:18px;font-weight:600}
+.sampler .head .seg{width:250px}
+.sampler .hint{font-size:11.5px;color:var(--muted)}
+.dpage{border-radius:14px;border:1px solid rgba(139,124,246,.18);position:relative;overflow:hidden;transition:background .3s,color .3s;height:300px}
+.dinner{height:100%;overflow:hidden;position:relative;z-index:1}
+.dict{position:absolute;z-index:6;width:240px;background:var(--dict-bg);border:1px solid var(--dict-line);border-radius:14px;padding:13px 15px;box-shadow:0 18px 46px rgba(60,45,20,.35);animation:pop .28s cubic-bezier(.2,1.3,.3,1);display:none}
+.dict.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+.dict .dw{font-family:var(--font-min);font-size:19px;font-weight:600;color:var(--dict-red)}
+.dict .dr{font-family:var(--font-j);font-size:11px;color:var(--dict-sub);margin:1px 0 6px}
+.dict .dg{font-size:12.5px;color:var(--dict-ink);line-height:1.5}
+.dict .dn{margin-top:8px;font-family:var(--font-m);font-size:9px;color:var(--dict-mut);border-top:1px dashed var(--dict-line);padding-top:7px}
+.dict button{position:absolute;top:7px;right:8px;background:none;border:none;color:var(--dict-mut);cursor:pointer;font-size:13px}
+.dict button:hover{color:var(--dict-ink)}
+.diag-note{margin-top:18px;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#shelf{background:linear-gradient(180deg,transparent,rgba(57,198,192,.04) 30%,transparent)}
+.shelf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.shelf{background:var(--surface);border:1px solid var(--accent-soft);border-radius:20px;padding:22px;transition:transform .22s,border-color .22s}
+.shelf:hover{transform:translateY(-4px);border-color:var(--accent-line)}
+.shelf .fi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(57,198,192,.12);border:1px solid rgba(57,198,192,.3);color:var(--teal);margin-bottom:12px}
+.shelf h3{font-family:var(--font-d);font-size:16.5px;margin-bottom:6px}
+.shelf p{font-size:13px;color:var(--muted)}
+.how{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.how .step{background:linear-gradient(150deg,var(--surface2),var(--surface));border:1px solid var(--accent-soft);border-radius:16px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.how .n{font-family:var(--font-d);font-style:italic;font-size:26px;line-height:1;background:linear-gradient(120deg,var(--accent),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent;flex:none}
+.how b{display:block;font-size:14px;margin-bottom:3px}
+.how p{font-size:12.5px;color:var(--muted)}
+.plat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.plat{background:var(--surface);border:1px solid var(--accent-soft);border-radius:22px;padding:24px;position:relative;overflow:hidden}
+.plat::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:linear-gradient(140deg,var(--accent-line),transparent 40%,transparent 60%,rgba(255,176,58,.3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.plat h3{font-family:var(--font-d);font-size:21px;margin:10px 0 8px}
+.plat p{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+.plat .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.specs{margin-top:22px;background:var(--surface);border:1px solid var(--accent-soft);border-radius:18px;overflow:hidden}
+.specs table{width:100%;border-collapse:collapse;font-size:13px}
+.specs td{padding:11px 18px;border-bottom:1px dashed var(--accent-soft)}
+.specs tr:last-child td{border-bottom:none}
+.specs td:first-child{color:var(--muted);font-family:var(--font-m);font-size:11px;letter-spacing:.06em;width:38%}
+.privacy{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.priv{background:linear-gradient(150deg,var(--surface2),var(--surface));border:1px solid rgba(70,211,154,.25);border-radius:16px;padding:16px 18px}
+.priv b{display:flex;align-items:center;gap:9px;font-size:13.5px;margin-bottom:4px}
+.priv b i{width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 8px rgba(70,211,154,.7);flex:none}
+.priv p{font-size:12px;color:var(--muted)}
+.acc{border:1px solid var(--accent-soft);border-radius:16px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+.acc>button{width:100%;display:flex;align-items:center;gap:12px;background:none;border:none;color:var(--text);font:600 14.5px var(--font-b);padding:16px 18px;cursor:pointer;text-align:left}
+.acc>button .pm{margin-left:auto;color:var(--ember);font-size:16px;transition:transform .25s}
+.acc>button[aria-expanded="true"] .pm{transform:rotate(45deg)}
+.acc .body{max-height:0;overflow:hidden;transition:max-height .35s cubic-bezier(.2,.8,.2,1)}
+.acc .body p{padding:0 18px 16px;font-size:13.5px;color:var(--muted)}
+.get{background:linear-gradient(120deg,rgba(238,61,143,.12),rgba(255,176,58,.10));border:1px solid var(--accent-line);border-radius:24px;padding:clamp(24px,4vw,44px);display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.get h2{margin-bottom:6px}
+.get .txt{flex:1;min-width:260px}
+.get .cta{display:flex;gap:12px;flex-wrap:wrap}
+footer{position:relative;z-index:2;border-top:1px solid var(--accent-soft);padding:34px clamp(16px,3.5vw,40px);display:flex;align-items:center;gap:18px;flex-wrap:wrap;max-width:1280px;margin:0 auto}
+footer .fbrand{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:600}
+footer .fbrand svg{color:var(--accent)}
+footer small{font-family:var(--font-m);font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+footer .warm{margin-left:auto;font-family:var(--font-d);font-style:italic;color:var(--muted);font-size:14px}
+footer a{color:var(--ember);text-decoration:none;font-size:12.5px;font-weight:600}
+#toasts{position:fixed;left:18px;bottom:18px;z-index:10001;display:flex;flex-direction:column;gap:9px;max-width:min(360px,calc(100vw - 36px))}
+.toast{display:flex;align-items:center;gap:11px;background:var(--overlay);border:1px solid var(--accent-line);border-radius:13px;padding:11px 15px;font-size:13px;box-shadow:0 14px 40px rgba(0,0,0,.5);animation:toastIn .35s cubic-bezier(.2,1.2,.3,1)}
+.toast.out{animation:toastOut .3s forwards}
+.toast .tdot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--success);box-shadow:0 0 8px rgba(70,211,154,.6)}
+@keyframes toastIn{from{transform:translateY(16px) scale(.94);opacity:0}to{transform:none;opacity:1}}
+@keyframes toastOut{to{transform:translateY(10px);opacity:0}}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+@media (max-width:760px){nav.spy a:nth-child(-n+2){display:none}.brand .sub{display:none}header{gap:10px}}
+@media (max-width:560px){.brand b{font-size:15px}.btn{padding:9px 13px;font-size:12.5px}nav.spy a{padding:7px 7px;font-size:12px}.spec-controls{grid-template-columns:1fr}.sampler .head .seg{width:100%}.tate{gap:12px;padding:16px}#toTop{right:12px;bottom:12px}#calmBtn .lbl{display:none}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#hero">Skip to content</a>
+
+<div class="bg" aria-hidden="true">
+  <div class="blob-wrap bw1"><div class="blob"></div></div>
+  <div class="blob-wrap bw2"><div class="blob"></div></div>
+  <div class="blob-wrap bw3"><div class="blob"></div></div>
+  <div id="embers"></div>
+</div>
+
+<header>
+  <a class="brand" href="#hero">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M12 2.7C13.8 4.7 14.5 5.6 14.5 6.9A2.5 2.5 0 1 1 9.5 6.9C9.5 5.6 10.2 4.7 12 2.7Z" fill="currentColor"/><path d="M8.9 11.6h6.2v8.8H8.9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.8 20.4h12.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <b>CandleReader</b><span class="sub">Japanese EPUBs</span>
+  </a>
+  <nav class="spy" aria-label="Sections">
+    <a href="#features" data-spy="features">Features</a>
+    <a href="#type" data-spy="type">Typography</a>
+    <a href="#shelf" data-spy="shelf">Shelf</a>
+    <a href="#platforms" data-spy="platforms">Platforms</a>
+    <a href="#faq" data-spy="faq">FAQ</a>
+  </nav>
+  <button class="btn btn-g btn-sm" id="calmBtn" aria-pressed="false" title="Calm the background ambience">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><path d="M12 3a7 7 0 1 0 7 7 5.5 5.5 0 0 1-7-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <span class="lbl">Calm</span>
+  </button>
+  <a class="btn btn-p btn-sm" href="https://play.google.com/store/apps/details?id=com.duckngoose.candlereader" target="_blank" rel="noopener">Get it · $6.99</a>
+  <div id="scrollProg" aria-hidden="true"></div>
+</header>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<main>
+<section id="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow" data-reveal>DucknGoose · Android &amp; Windows · 蝋燭の下で</p>
+      <h1 data-reveal style="--d:80ms">Read Japanese<br>by <em>candlelight.</em></h1>
+      <p class="lede" data-reveal style="--d:160ms">CandleReader is a stylish, distraction-free reader for Japanese books — built for reading, not studying. Furigana appears automatically beside difficult kanji and a dictionary is one tap away, both only to keep you inside the story. The layout follows the book's language — tategaki for Japanese, yokogaki for English — with no toggles to fuss over.</p>
+      <div class="hero-cta" data-reveal style="--d:240ms">
+        <a class="btn btn-p" href="https://play.google.com/store/apps/details?id=com.duckngoose.candlereader" target="_blank" rel="noopener">Get it on Google Play ↗</a>
+        <a class="btn btn-s" href="#platforms">Also on Windows</a>
+        <button class="btn btn-g" id="btnShare">Copy page link</button>
+      </div>
+      <div class="hero-note" data-reveal style="--d:320ms">
+        <span class="chip hot">Reading, not studying</span><span class="chip hot">$6.99 · one-time</span><span class="chip ok">100% offline</span><span class="chip ok">No data collected</span><span class="chip">Update 12 · Winter Release</span>
+      </div>
+    </div>
+    <div class="stage" data-reveal style="--d:200ms">
+      <div class="stage-cap"><span class="t">Type specimen</span><span class="n">public-domain text in the app's typographic style · tap a dotted word for the popup dictionary · an illustration, not app UI</span></div>
+      <div class="spec-page rs" data-theme="night" id="specPage">
+        <div class="spec-inner" id="specInner"></div>
+        <div class="dict" id="specDict" role="dialog" aria-label="Dictionary popup in specimen">
+          <button data-close="specDict" aria-label="Close dictionary">✕</button>
+          <div class="dw"></div><div class="dr"></div><div class="dg"></div>
+          <div class="dn">popup dictionary · stays inside the book</div>
+        </div>
+      </div>
+      <div class="spec-controls">
+        <div class="field"><span>Book language · layout automatic</span><div class="seg" id="langSeg"><button data-lang="jp" class="on">Japanese → tategaki</button><button data-lang="en">English → yokogaki</button></div></div>
+        <div class="field"><span>Page theme</span><div class="seg" id="themeSeg"><button data-th="night" class="on">Night</button><button data-th="paper">Paper</button><button data-th="sakura">Sakura</button></div></div>
+        <label class="field"><span>Font size <output id="oFont">17 px</output></span><input type="range" id="rFont" min="13" max="26" step="1" value="17"></label>
+        <label class="field"><span>Line spacing <output id="oLH">1.9</output></span><input type="range" id="rLH" min="1.4" max="2.6" step="0.1" value="1.9"></label>
+        <div class="presets"><span class="pl">Comfort</span>
+          <button class="chip chipbtn" data-preset="nighttrain">Night train</button>
+          <button class="chip chipbtn" data-preset="papermorning">Paper morning</button>
+          <button class="chip chipbtn" data-preset="sakuradusk">Sakura dusk</button>
+        </div>
+        <div class="spec-foot"><span class="note">Furigana is automatic — there is no ruby toggle in the app. The real reader adds bookmarks, in-book search, an illustration gallery and your own background images.</span><button class="btn btn-g btn-sm" id="specReset">Reset</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="sec-head" data-reveal>
+    <p class="eyebrow">Features · 機能</p>
+    <h2>Everything that keeps you in the story</h2>
+    <p class="lede">Load your own EPUBs and disappear into them. Every helper lives inside the page so nothing ever pulls you out of the book.</p>
+  </div>
+  <div class="ethos" data-reveal>
+    <b>Not a study tool. A reading tool.</b>
+    <p>Other readers turn every page into a lesson. CandleReader keeps the page a page: furigana and lookups are quiet helpers that hand you straight back to the sentence. No flashcards, no quizzes, no streaks — just the book, and you inside it.</p>
+    <span class="chip hot">reading for reading's sake</span><span class="chip">no flashcards</span><span class="chip">no quizzes</span><span class="chip">no streaks</span>
+  </div>
+  <div class="feat-grid">
+    <article class="feat" data-reveal><span class="jp">振仮名</span><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><g transform="translate(24 0) scale(-1 1)"><path d="M5 15V6M5 6l4 5M5 6l-4 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 5h7M16.5 5v14M13 19h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M13 9.5h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".6"/></g></svg></span><h3>Furigana, automatically</h3><p>Clear ruby annotations appear beside the kanji on their own — no toggle, no setup — so difficult words keep your reading rhythm unbroken.</p></article>
+    <article class="feat" data-reveal style="--d:70ms"><span class="jp">辞書</span><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 10.5h5M10.5 8v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><h3>Tap any word, instant dictionary</h3><p>A popup definition appears without ever leaving your book — including an English→Japanese dictionary for standard books — then hands you straight back to the sentence.</p></article>
+    <article class="feat" data-reveal style="--d:140ms"><span class="jp">縦書</span><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M17 4v16M17 4h-4M17 4h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 4v16M5 4v16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".65"/><path d="M5 20h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".65"/></svg></span><h3>Layout follows the language</h3><p>Japanese books read in true tategaki; English books read in clean yokogaki. The reader chooses per book — there is no layout toggle to manage.</p></article>
+    <article class="feat" data-reveal style="--d:210ms"><span class="jp">本棚</span><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect x="3" y="4" width="4" height="16" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="9.5" y="4" width="4" height="16" rx="1" stroke="currentColor" stroke-width="1.8"/><path d="M17.5 20l-3-14 3.6-.8 3 14z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>A personal library that remembers</h3><p>Bookmark favourite passages, search inside any book, and browse every illustration in a volume — tap any artwork to open the page it appears on.</p></article>
+    <article class="feat" data-reveal style="--d:280ms"><span class="jp">theme</span><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" opacity=".5"/><path d="M12 4v16" stroke="currentColor" stroke-width="1.4"/></svg></span><h3>Themes that are yours</h3><p>Page colours shift with your selected theme, and your own background images can sit behind the paper. Flat, calm colours — no imposed texture.</p></article>
+    <article class="feat" data-reveal style="--d:350ms"><span class="jp">offline</span><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>100% offline &amp; private</h3><p>No account, no tracking, no connection needed. Google Play's data-safety declaration: no data collected, none shared.</p></article>
+  </div>
+  <div class="release" data-reveal>
+    <b>✨ Update 12 — Winter Release</b>
+    <p>In-book searching, improved performance, furigana readings and a winter's worth of refinements. Updated December 2, 2026.</p>
+    <span class="chip hot">in-book search</span><span class="chip hot">faster pages</span><span class="chip hot">furigana readings</span>
+  </div>
+</section>
+
+<section id="type">
+  <div class="sec-head" data-reveal>
+    <p class="eyebrow">Typography &amp; tools · 組版</p>
+    <h2>How the page behaves</h2>
+    <p class="lede">Schematics of the reading experience, plus a tappable dictionary sampler. They illustrate behaviour only — the app itself is considerably richer than any web page can show.</p>
+  </div>
+  <div class="diag-grid">
+    <article class="diag" data-reveal>
+      <h3>Ruby stays beside the glyph</h3>
+      <div class="box snug"><span class="tag">AUTOMATIC FURIGANA</span>
+        <div class="ruby-demo">
+          <span class="v"><ruby>猫<rt>ねこ</rt></ruby></span>
+        </div>
+      </div>
+      <ul class="anatomy">
+        <li><i class="k-base"></i>base glyph — the kanji you actually read</li>
+        <li><i class="k-read"></i>furigana — rides to the right, on its own</li>
+      </ul>
+      <p class="cap">Japanese reads in tategaki, and the reading always sits beside the column, never above or below it. It appears automatically — there is nothing to switch on.</p>
+    </article>
+    <article class="diag" data-reveal style="--d:90ms">
+      <h3>Layout follows book language</h3>
+      <div class="box"><span class="tag">AUTOMATIC</span>
+        <div class="dir-demo">
+          <div class="dir"><span class="arr" style="top:8px;right:10px">⟵ columns</span><div class="cols"><i style="height:70%"></i><i style="height:92%"></i><i style="height:80%"></i></div><small>JP BOOK · TATEGAKI</small></div>
+          <div class="dir"><span class="arr" style="top:8px;right:10px">↓ lines</span><div class="rows"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i><i style="width:60%"></i></div><small>EN BOOK · YOKOGAKI</small></div>
+        </div>
+      </div>
+      <p class="cap">Japanese books open in vertical columns, right-to-left, as printed; English books open in horizontal lines. Chosen per book, with no toggle.</p>
+    </article>
+    <article class="diag" data-reveal style="--d:180ms">
+      <h3>Dictionary without leaving</h3>
+      <div class="box"><span class="tag">LOOKUP</span>
+        <ol class="flow">
+          <li><b>Tap any word or kanji</b><span>the page recognises the selection in place</span></li>
+          <li><b>A popup gloss appears</b><span>Japanese definitions, or English→Japanese for standard books</span></li>
+          <li><b>Close and keep reading</b><span>your position, theme and page never move</span></li>
+        </ol>
+      </div>
+      <p class="cap">No app-switching, no copy-paste, no lost paragraph — the lookup is a layer over the page, not a departure from it. Try it below.</p>
+    </article>
+  </div>
+
+  <div class="sampler" data-reveal>
+    <div class="head">
+      <span class="t">Popup dictionary · sampler</span>
+      <div class="seg" id="dLangSeg"><button data-dlang="jp" class="on">Japanese book</button><button data-dlang="en">English book</button></div>
+      <span class="hint">tap a dotted word — the popup stays inside the page</span>
+    </div>
+    <div class="dpage rs" data-theme="night" id="dPage">
+      <div class="dinner" id="dInner"></div>
+      <div class="dict" id="dict" role="dialog" aria-label="Dictionary popup sampler">
+        <button data-close="dict" aria-label="Close dictionary">✕</button>
+        <div class="dw"></div><div class="dr"></div><div class="dg"></div>
+        <div class="dn" id="dictN">popup dictionary · stays inside the book</div>
+      </div>
+    </div>
+    <p class="diag-note"><span class="chip">illustrative glosses</span> The sampler's few entries stand in for the app's full dictionary; Japanese books look up Japanese, English books use the English→Japanese popup.</p>
+  </div>
+</section>
+
+<section id="shelf">
+  <div class="sec-head" data-reveal>
+    <p class="eyebrow">Shelf &amp; story · 本棚</p>
+    <h2>Your books, your marks, your light</h2>
+    <p class="lede">CandleReader keeps a personal library of the EPUBs you own and remembers where you left the story — so returning is as easy as closing a cover.</p>
+  </div>
+  <div class="shelf-grid">
+    <article class="shelf" data-reveal><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M7 3.6h10v16.8L12 16.6l-5 3.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>Bookmarks that stay put</h3><p>Mark favourite passages and return to them exactly where you left them, across sessions and devices you own.</p></article>
+    <article class="shelf" data-reveal style="--d:70ms"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><h3>Search inside any book</h3><p>Find a word or phrase across the whole volume — added in Update 12 — and jump straight to the matching page.</p></article>
+    <article class="shelf" data-reveal style="--d:140ms"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.8" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 17l5-4.5 3.5 3 3-2.5 3.5 3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><h3>Illustration gallery</h3><p>Every illustration in a volume is collected in one gallery; tapping an image opens the page it appears on.</p></article>
+    <article class="shelf" data-reveal style="--d:210ms"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" opacity=".5"/></svg></span><h3>Themes &amp; backgrounds</h3><p>Page colours follow your chosen theme, and your own background images can sit behind the paper for a truly personal page.</p></article>
+  </div>
+  <div class="how">
+    <div class="step" data-reveal><span class="n">1</span><div><b>Bring your own EPUBs</b><p>Transfer your Japanese EPUB files to CandleReader's app data directory, or select them in the app. They appear on your shelf.</p></div></div>
+    <div class="step" data-reveal style="--d:90ms"><span class="n">2</span><div><b>Open, and keep reading</b><p>The layout settles into tategaki or yokogaki by language; a tap on an unfamiliar word gives a quiet gloss and returns you to the sentence — the story never waits.</p></div></div>
+  </div>
+</section>
+
+<section id="platforms">
+  <div class="sec-head" data-reveal>
+    <p class="eyebrow">Platforms · 対応</p>
+    <h2>One reader, two homes</h2>
+    <p class="lede">The same candlelit engine on your phone and your desktop — library, themes and language-aware typography carry across.</p>
+  </div>
+  <div class="plat-grid">
+    <article class="plat" data-reveal>
+      <span class="chip hot">Android · Google Play</span>
+      <h3>In your pocket, on the train</h3>
+      <p>Transfer your Japanese EPUBs to the app data directory, open CandleReader, and tap any word to read it aloud to your eyes. Everyone-rated, one-time purchase.</p>
+      <div class="chips"><span class="chip">$6.99 buy</span><span class="chip">Everyone</span><span class="chip">Books &amp; Reference</span><span class="chip ok">No ads · no account</span></div>
+      <a class="btn btn-p" href="https://play.google.com/store/apps/details?id=com.duckngoose.candlereader" target="_blank" rel="noopener">Get it on Google Play ↗</a>
+    </article>
+    <article class="plat" data-reveal style="--d:90ms">
+      <span class="chip hot">Windows · desktop</span>
+      <h3>At the desk, in a window</h3>
+      <p>CandleReader also runs on Windows from the same .NET MAUI codebase: a resizable reading window with the same library, the same themes and the same language-aware page you tuned on your phone.</p>
+      <div class="chips"><span class="chip">.NET MAUI</span><span class="chip">keyboard &amp; mouse</span><span class="chip">resizable window</span><span class="chip ok">offline first</span></div>
+      <a class="btn btn-s" href="mailto:espair.x@gmail.com?subject=CandleReader%20for%20Windows">Request the Windows build ✉</a>
+    </article>
+  </div>
+  <div class="specs" data-reveal>
+    <table>
+      <tr><td>PRICE</td><td>$6.99 · one-time purchase on Google Play</td></tr>
+      <tr><td>LATEST RELEASE</td><td>Update 12 · Winter Release — updated Dec 2, 2026</td></tr>
+      <tr><td>FORMATS</td><td>EPUB you own · automatic tategaki (JP) / yokogaki (EN) · automatic ruby</td></tr>
+      <tr><td>DICTIONARY</td><td>Tap-to-lookup popup · English→Japanese for standard books</td></tr>
+      <tr><td>DATA SAFETY</td><td>No data collected · no data shared with third parties</td></tr>
+      <tr><td>DEVELOPER</td><td>DucknGoose · independent studio</td></tr>
+    </table>
+  </div>
+  <div class="privacy">
+    <div class="priv" data-reveal><b><i></i>No account</b><p>Open the app and read. Nothing to sign up for, nothing to sync.</p></div>
+    <div class="priv" data-reveal style="--d:60ms"><b><i></i>No tracking</b><p>No analytics, no ads, no third-party SDKs phoning home.</p></div>
+    <div class="priv" data-reveal style="--d:120ms"><b><i></i>No internet needed</b><p>Books, dictionary and themes all live on your device.</p></div>
+    <div class="priv" data-reveal style="--d:180ms"><b><i></i>No data collected</b><p>As declared in Google Play's data-safety section.</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="sec-head" data-reveal>
+    <p class="eyebrow">FAQ · 質問</p>
+    <h2>Before you light the candle</h2>
+  </div>
+  <div id="accWrap">
+    <div class="acc" data-reveal><button aria-expanded="false">Is CandleReader free?<span class="pm">＋</span></button><div class="body"><p>It is a one-time $6.99 purchase on Google Play — no subscription, no ads, no account. The Windows build comes from the same codebase; request it by email from the developer.</p></div></div>
+    <div class="acc" data-reveal style="--d:40ms"><button aria-expanded="false">Is this a study or learning app?<span class="pm">＋</span></button><div class="body"><p>No — it is a reader, first and last. Furigana and the popup dictionary exist to keep you moving through the sentence, not to drill you. There are no flashcards, quizzes or streaks; the only goal is the book itself.</p></div></div>
+    <div class="acc" data-reveal style="--d:80ms"><button aria-expanded="false">Where do my books come from?<span class="pm">＋</span></button><div class="body"><p>Your own EPUB files. Transfer them to CandleReader's app data directory (or pick them in the app), and they appear on your shelf. Nothing is uploaded anywhere.</p></div></div>
+    <div class="acc" data-reveal style="--d:120ms"><button aria-expanded="false">Does the dictionary work on non-Japanese books?<span class="pm">＋</span></button><div class="body"><p>Yes — alongside the Japanese lookup, Update 12 includes a popup English→Japanese dictionary for standard books, so the same tap gesture keeps working.</p></div></div>
+    <div class="acc" data-reveal style="--d:160ms"><button aria-expanded="false">Can I keep my own page colours and backgrounds?<span class="pm">＋</span></button><div class="body"><p>Yes. Page colours follow your selected theme, and you can supply your own background images behind the paper. Pages are flat, calm colour — no texture is imposed on your text.</p></div></div>
+    <div class="acc" data-reveal style="--d:200ms"><button aria-expanded="false">What about privacy and offline use?<span class="pm">＋</span></button><div class="body"><p>100% offline: no account, no tracking, no connection required. Google Play's data-safety declaration states no data is collected and none is shared with third parties.</p></div></div>
+    <div class="acc" data-reveal style="--d:240ms"><button aria-expanded="false">Do I choose vertical or horizontal reading?<span class="pm">＋</span></button><div class="body"><p>No — the reader chooses from the book's language: Japanese books open in tategaki with automatic furigana, English books open in yokogaki. There is no layout toggle and no ruby toggle; it simply reads correctly.</p></div></div>
+  </div>
+</section>
+
+<section id="get">
+  <div class="get" data-reveal>
+    <div class="txt">
+      <p class="eyebrow">Get it · 入手</p>
+      <h2>Light the candle, open the book.</h2>
+      <p class="lede">One purchase, your library, and a page that stays out of the way — reading for the sake of reading, the way Japanese was meant to be read.</p>
+    </div>
+    <div class="cta">
+      <a class="btn btn-p" href="https://play.google.com/store/apps/details?id=com.duckngoose.candlereader" target="_blank" rel="noopener">Google Play · $6.99 ↗</a>
+      <a class="btn btn-s" href="mailto:espair.x@gmail.com?subject=CandleReader%20for%20Windows">Windows build ✉</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span class="fbrand"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M12 2.7C13.8 4.7 14.5 5.6 14.5 6.9A2.5 2.5 0 1 1 9.5 6.9C9.5 5.6 10.2 4.7 12 2.7Z" fill="currentColor"/><path d="M8.9 11.6h6.2v8.8H8.9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.8 20.4h12.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>CandleReader</span>
+  <small>© 2026 DUCKNGOOSE</small>
+  <a href="mailto:espair.x@gmail.com">Support ✉</a>
+  <a href="https://play.google.com/store/apps/details?id=com.duckngoose.candlereader" target="_blank" rel="noopener">Data safety ↗</a>
+  <span class="warm">Built for late chapters and low light.</span>
+</footer>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const S={lang:'jp',theme:'night',font:17,lh:1.9};
+const DEF=JSON.parse(JSON.stringify(S));
+const D={lang:'jp'};
+let CALM=false;
+const PRESETS={
+ nighttrain:{theme:'night',font:16,lh:2.1},
+ papermorning:{theme:'paper',font:18,lh:1.8},
+ sakuradusk:{theme:'sakura',font:17,lh:2.0}
+};
+const COLS=[
+ [{r:'wagahai',b:'吾輩',f:'わがはい'},{p:'は'},{r:'neko',b:'猫',f:'ねこ'},{p:'である。'}],
+ [{r:'namae',b:'名前',f:'なまえ'},{p:'はまだ無い。どこで'}],
+ [{r:'umareta',b:'生れた',f:'うまれた'},{p:'かとんと'},{r:'kentou',b:'見当',f:'けんとう'},{p:'がつかぬ。何でも'}],
+ [{r:'usugurai',b:'薄暗い',f:'うすぐらい'},{p:'じめじめした所で'}],
+ [{p:'ニャーニャー'},{r:'naite',b:'泣いて',f:'ないて'},{p:'いた事だけは'}],
+ [{r:'kioku',b:'記憶',f:'きおく'},{p:'している。'}]
+];
+function tateHTML(){
+  return '<div class="tate">'+COLS.map(col=>'<div class="tcol">'+col.map(seg=>{
+    if(seg.p)return '<span class="vrun">'+seg.p+'</span>';
+    return '<button class="wv" data-w="'+seg.r+'" aria-label="Look up '+seg.b+'"><span class="vbase">'+seg.b+'</span><span class="vread">'+seg.f+'</span></button>';
+  }).join('')+'</div>').join('')+'</div>';
+}
+const EN_SAMPLE='<p>It is a <button class="w" data-w="truth">truth</button> universally <button class="w" data-w="acknowledged">acknowledged</button>, that a single man in <button class="w" data-w="possession">possession</button> of a good <button class="w" data-w="fortune">fortune</button>, must be in want of a <button class="w" data-w="wife">wife</button>.</p><p>However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered as the rightful property of some one or other of their daughters.</p>';
+function enHTML(){return '<div class="hpad">'+EN_SAMPLE+'</div>';}
+const GLOSS_JP={
+ wagahai:['吾輩','わがはい','I; me — an archaic, faintly pompous first person. The cat narrator\'s signature.'],
+ neko:['猫','ねこ','cat.'],
+ namae:['名前','なまえ','name.'],
+ umareta:['生れた','うまれた','was born (older spelling of 生まれた).'],
+ kentou:['見当','けんとう','guess; estimate. とんと見当がつかぬ = "I have no idea at all".'],
+ usugurai:['薄暗い','うすぐらい','dim; gloomy; faintly lit.'],
+ naite:['泣いて','ないて','crying; weeping (te-form of 泣く).'],
+ kioku:['記憶','きおく','memory; recollection.']
+};
+const GLOSS_EN={
+ truth:['truth','真理 · しんり','a truth; "universally acknowledged" = 誰もが認める.'],
+ acknowledged:['acknowledged','認められた · みとめられた','accepted as true; recognised.'],
+ possession:['possession','所有 · しょゆう','ownership; holding. "in possession of" = 持っている.'],
+ fortune:['fortune','財産 · ざいさん','wealth; "a good fortune" = 相当な財産.'],
+ wife:['wife','妻 · つま','a wife.']
+};
+function toast(msg){const box=$('toasts');while(box.children.length>=3)box.firstChild.remove();
+  const t=document.createElement('div');t.className='toast';t.innerHTML='<span class="tdot"></span><span>'+esc(msg)+'</span>';
+  box.appendChild(t);setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),300);},2400);}
+function savePrefs(){try{localStorage.setItem('cr-site',JSON.stringify({theme:S.theme,lang:S.lang,font:S.font,lh:S.lh,calm:CALM}));}catch(e){}}
+function loadPrefs(){try{const p=JSON.parse(localStorage.getItem('cr-site')||'null');
+  if(p){if(p.theme)S.theme=p.theme;if(p.lang)S.lang=p.lang;if(p.font)S.font=p.font;if(p.lh)S.lh=p.lh;CALM=!!p.calm;}
+  else if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){CALM=true;}
+}catch(e){}}
+function applyCalm(){document.body.classList.toggle('calm',CALM);
+  const b=$('calmBtn');b.setAttribute('aria-pressed',String(CALM));b.classList.toggle('on',CALM);
+  b.querySelector('.lbl').textContent=CALM?'Calm on':'Calm';
+  if(CALM){['.bw1','.bw2','.bw3'].forEach(s=>{const el=document.querySelector(s);if(el)el.style.transform='';});}}
+const popAnchor=new WeakMap();
+function closePop(el){const inside=el.contains(document.activeElement);el.classList.remove('on');
+  if(inside){const a=popAnchor.get(el);if(a&&a.isConnected)a.focus({preventScroll:true});}}
+function closeAllPops(){closePop($('specDict'));closePop($('dict'));}
+function openPop(pageEl,popEl,key,lang,anchor){
+  const g=(lang==='jp'?GLOSS_JP:GLOSS_EN)[key];if(!g)return;
+  popAnchor.set(popEl,anchor);
+  popEl.querySelector('.dw').textContent=g[0];
+  popEl.querySelector('.dw').style.fontFamily=lang==='en'?'var(--font-d)':'var(--font-min)';
+  popEl.querySelector('.dr').textContent=g[1];
+  popEl.querySelector('.dg').textContent=g[2];
+  popEl.querySelector('.dn').textContent=lang==='jp'?'Japanese lookup · stays inside the book':'English→Japanese lookup · stays inside the book';
+  popEl.classList.add('on');
+  const sr=pageEl.getBoundingClientRect(),ar=anchor.getBoundingClientRect();
+  const w=popEl.offsetWidth||240,h=popEl.offsetHeight||150;
+  let x=ar.left-sr.left+ar.width/2-w/2,y=ar.bottom-sr.top+10;
+  x=Math.max(8,Math.min(x,sr.width-w-8));
+  if(y+h>sr.height-8)y=Math.max(8,ar.top-sr.top-h-10);
+  popEl.style.left=x+'px';popEl.style.top=y+'px';
+  popEl.querySelector('button').focus({preventScroll:true});
+}
+function syncPresets(){document.querySelectorAll('[data-preset]').forEach(b=>{
+  const p=PRESETS[b.dataset.preset];
+  b.classList.toggle('on',p.theme===S.theme&&p.font===S.font&&Math.abs(p.lh-S.lh)<.001);});}
+function renderSpec(){
+  const p=$('specPage');
+  p.dataset.theme=S.theme;
+  p.style.setProperty('--sf',S.font+'px');
+  p.style.setProperty('--sl',S.lh);
+  $('specInner').innerHTML=S.lang==='jp'?tateHTML():enHTML();
+  document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));
+  document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.th===S.theme));
+  $('rFont').value=S.font;$('oFont').textContent=S.font+' px';
+  $('rLH').value=S.lh;$('oLH').textContent=S.lh.toFixed(1);
+  closePop($('specDict'));
+  syncPresets();savePrefs();
+  renderSampler();
+}
+function renderSampler(){
+  const p=$('dPage');
+  p.dataset.theme=S.theme;
+  p.style.setProperty('--sf','15px');
+  p.style.setProperty('--sl','1.9');
+  $('dInner').innerHTML=D.lang==='jp'?tateHTML():enHTML();
+  document.querySelectorAll('#dLangSeg button').forEach(b=>b.classList.toggle('on',b.dataset.dlang===D.lang));
+  closePop($('dict'));
+}
+function onScroll(){
+  const y=window.scrollY;
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  $('scrollProg').style.width=(max>0?Math.min(100,y/max*100):0)+'%';
+  $('toTop').classList.toggle('on',y>600);
+  if(!CALM){
+    document.querySelector('.bw1').style.transform='translateY('+y*.06+'px)';
+    document.querySelector('.bw2').style.transform='translateY('+y*-.04+'px)';
+    document.querySelector('.bw3').style.transform='translateY('+y*.03+'px)';
+  }
+}
+function init(){
+  loadPrefs();applyCalm();renderSpec();
+  const eb=$('embers');
+  for(let i=0;i<14;i++){const s=document.createElement('span');const sz=2+Math.random()*2.5;
+    s.style.cssText='left:'+Math.random()*100+'vw;width:'+sz+'px;height:'+sz+'px;background:'+(i%3?'#FFB03A':'#EE3D8F')+';box-shadow:0 0 '+sz*3+'px '+(i%3?'rgba(255,176,58,.8)':'rgba(238,61,143,.8)')+';animation-duration:'+(9+Math.random()*9)+'s;animation-delay:'+(-Math.random()*18)+'s';
+    eb.appendChild(s);}
+  $('calmBtn').onclick=()=>{CALM=!CALM;applyCalm();savePrefs();onScroll();toast(CALM?'Ambience calmed — still light':'Ambience restored');};
+  $('langSeg').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){S.lang=b.dataset.lang;renderSpec();}});
+  $('themeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(b){S.theme=b.dataset.th;renderSpec();}});
+  $('rFont').oninput=e=>{S.font=+e.target.value;renderSpec();};
+  $('rLH').oninput=e=>{S.lh=+e.target.value;renderSpec();};
+  document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{Object.assign(S,PRESETS[b.dataset.preset]);renderSpec();toast('Comfort · '+b.textContent);});
+  $('specReset').onclick=()=>{Object.assign(S,JSON.parse(JSON.stringify(DEF)));renderSpec();toast('Specimen reset');};
+  $('dLangSeg').addEventListener('click',e=>{const b=e.target.closest('[data-dlang]');if(b){D.lang=b.dataset.dlang;renderSampler();}});
+  $('specInner').addEventListener('click',e=>{const w=e.target.closest('[data-w]');if(!w)return;e.stopPropagation();openPop($('specPage'),$('specDict'),w.dataset.w,S.lang,w);});
+  $('dInner').addEventListener('click',e=>{const w=e.target.closest('[data-w]');if(!w)return;e.stopPropagation();openPop($('dPage'),$('dict'),w.dataset.w,D.lang,w);});
+  document.addEventListener('click',e=>{
+    const c=e.target.closest('[data-close]');
+    if(c){closePop($(c.dataset.close));return;}
+    if(!e.target.closest('.dict')&&!e.target.closest('[data-w]'))closeAllPops();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAllPops();});
+  $('toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+  $('accWrap').addEventListener('click',e=>{const b=e.target.closest('.acc>button');if(!b)return;
+    const open=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded',String(!open));
+    const body=b.nextElementSibling;
+    body.style.maxHeight=open?'0':body.scrollHeight+'px';});
+  $('btnShare').onclick=async()=>{const url=location.href;
+    try{await navigator.clipboard.writeText(url);toast('Page link copied ✓');}
+    catch(err){try{const ta=document.createElement('textarea');ta.value=url;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Page link copied ✓');}
+      catch(e2){toast('Copy failed — copy the address bar');}}};
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});
+    document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+    const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){
+      document.querySelectorAll('nav.spy a').forEach(a=>a.classList.toggle('on',a.dataset.spy===x.target.id));}}),{rootMargin:'-40% 0px -55% 0px'});
+    ['features','type','shelf','platforms','faq'].forEach(id=>spy.observe($(id)));
+  }else document.querySelectorAll('[data-reveal]').forEach(el=>el.classList.add('in'));
+  let tick=false;
+  window.addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{onScroll();tick=false;});},{passive:true});
+  onScroll();
+}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a0dfb4aa93c6451db5994ca35336bbfe","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
