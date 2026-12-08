@@ -1,6 +1,6 @@
 /* CandleReader — chrome, preferences, widgets.
    Language lives in the path (/ and /ja/); every page ships its own prose and metadata.
-   The tab icon belongs to image_icon_small.png alone — the watercolor mark never touches it. */
+   Counterparts resolve to a full path so /ja/ can never stack on itself. */
 'use strict';
 const store=(()=>{try{localStorage.setItem('__cr','1');localStorage.removeItem('__cr');return localStorage;}
   catch(e){try{sessionStorage.setItem('__cr','1');sessionStorage.removeItem('__cr');return sessionStorage;}
@@ -8,6 +8,7 @@ const store=(()=>{try{localStorage.setItem('__cr','1');localStorage.removeItem('
 const fileOf=p=>p.split('/').pop()||'index.html';
 const inJaNow=()=>location.pathname.indexOf('/ja/')>-1;
 const pre=()=>inJaNow()?'../':'';
+const rootDir=()=>{const p=location.pathname,i=p.indexOf('/ja/');return i>-1?p.slice(0,i+1):p.replace(/[^/]*$/,'');};
 let LANG=inJaNow()?'ja':'en';
 document.documentElement.lang=LANG;
 const params=new URLSearchParams(location.search);
@@ -15,9 +16,15 @@ const params=new URLSearchParams(location.search);
   const want=params.get('ui');if(!want)return;
   const q=new URLSearchParams(params);q.delete('ui');
   const tail=(q.toString()?'?'+q:'')+location.hash;
-  if(want==='ja'&&LANG!=='ja')location.replace('ja/'+fileOf(location.pathname)+tail);
-  else if(want==='en'&&LANG==='ja')location.replace('../'+fileOf(location.pathname)+tail);
+  const target=want==='ja'?counterpartFor('ja'):counterpartFor('en');
+  if(target&&target!==location.pathname)location.replace(target+tail);
 })();
+function counterpartFor(lang){
+  const f=fileOf(location.pathname);
+  if(location.protocol==='file:')return lang==='ja'?'ja/'+f:'../'+f;
+  const r=rootDir();
+  return lang==='ja'?r+'ja/'+f:r+f;
+}
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const THEMES=['porcelain','vesper','honey'];
@@ -49,10 +56,7 @@ const UI={
      lookup:'調べる：',dnJp:'日本語の調べもの · 本の中に留まります',dnEn:'英和の調べもの · 本の中に留まります',
      prefs:'読書の設定',langBtn:'言語：日本語 — English に切り替え'}};
 const t=k=>UI[LANG][k];
-function counterpart(){
-  const f=fileOf(location.pathname);
-  return LANG==='ja' ? '../'+f : 'ja/'+f;
-}
+function counterpart(){return counterpartFor(LANG==='ja'?'en':'ja');}
 function prefsQuery(){
   return '?mode='+MODE+'&calm='+(CALM?1:0)+'&theme='+encodeURIComponent(S.theme)+'&bl='+S.lang+'&fs='+S.font+'&ls='+S.lh;
 }
@@ -85,7 +89,7 @@ function loadPrefs(){
   const fs=parseFloat(params.get('fs'));if(!isNaN(fs))S.font=Math.min(26,Math.max(13,fs));
   const ls=parseFloat(params.get('ls'));if(!isNaN(ls))S.lh=Math.min(2.6,Math.max(1.4,ls));
 }
-/* ── tab icon: image_icon_small.png, untouched, and the only writer ── */
+/* tab icon: image_icon_small.png alone, never cleaned, never raced */
 function iconLink(rel){
   let el=document.head.querySelector('link[rel="'+rel+'"]');
   if(!el){el=document.createElement('link');el.rel=rel;document.head.appendChild(el);}
@@ -97,13 +101,12 @@ function writeIcon(href,type){
   const c=iconLink('shortcut icon');c.type=type;c.href=href;
 }
 function applyFavicon(){
-  const src=smallIcon()[0];
-  writeIcon(src,'image/png');
-  const list=smallIcon();
+  const list=smallIcon(),first=list[0];
+  writeIcon(first,'image/png');
   const tryAt=i=>{
     if(i>=list.length){writeIcon(FALLBACK_ICON,'image/svg+xml');return;}
     const probe=new Image();
-    probe.onload=()=>{if(list[i]!==src)writeIcon(list[i],'image/png');};
+    probe.onload=()=>{if(list[i]!==first)writeIcon(list[i],'image/png');};
     probe.onerror=()=>tryAt(i+1);
     probe.src=list[i];
   };
@@ -112,7 +115,8 @@ function applyFavicon(){
 function applyChrome(){
   const page=document.body.dataset.page;
   const lb=$('langBtn');
-  if(lb){lb.textContent=LANG==='ja'?'JP':'EN';lb.title=t('langBtn');lb.setAttribute('aria-label',t('langBtn'));lb.setAttribute('data-lang-href',counterpart());}
+  if(lb){lb.textContent=LANG==='ja'?'JP':'EN';lb.title=t('langBtn');
+    lb.setAttribute('aria-label',t('langBtn'));lb.setAttribute('data-lang-href',counterpart());}
   const pr=$('prefs');if(pr){pr.title=t('prefs');pr.setAttribute('aria-label',t('prefs'));}
   const bg=$('burger');if(bg)bg.setAttribute('aria-label',t('menu'));
   const dc=$('dclose');if(dc)dc.setAttribute('aria-label',t('close'));
@@ -278,7 +282,6 @@ function cleanMark(img){
     return out.toDataURL('image/png');
   }catch(e){return null;}
 }
-/* the watercolor mark dresses the header, footer and headline — never the tab */
 function applyMark(src,raw){
   document.querySelectorAll('.brand > svg, footer .fbrand > svg').forEach(svg=>{
     const img=document.createElement('img');

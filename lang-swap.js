@@ -1,28 +1,35 @@
 /* CandleReader — instant language switching between real static pages.
-   Counterparts resolve relative to the document, so /ja/ steps back one folder.
-   Where fetch is unavailable (file://), the pill falls back to an ordinary page turn. */
+   Every target is resolved once to a full href, so a relative path can never be
+   re-resolved from inside /ja/ and stack into /ja/ja/. */
 (function(){
 'use strict';
 var cache=Object.create(null),ready=Object.create(null),busy=false;
 var current=location.pathname;
 function fileOf(p){var f=p.split('/').pop();return f||'index.html';}
 function isJa(){return location.pathname.indexOf('/ja/')>-1;}
-function counterpart(lang){var f=fileOf(location.pathname);return lang==='ja'?'ja/'+f:'../'+f;}
-function abs(u){try{return new URL(u,location.href);}catch(e){return null;}}
-function sameOrigin(u){var a=abs(u);return !!a&&a.origin===location.origin;}
-function pathOf(u){var a=abs(u);return a?a.pathname:u;}
-function probe(url){
-  if(url in ready)return Promise.resolve(ready[url]);
-  if(location.protocol==='file:')return Promise.resolve(ready[url]=false);
-  return fetch(url,{method:'HEAD',credentials:'same-origin'})
-    .then(function(r){return ready[url]=!!r.ok;})
-    .catch(function(){return ready[url]=false;});
+function rootDir(){var p=location.pathname,i=p.indexOf('/ja/');return i>-1?p.slice(0,i+1):p.replace(/[^/]*$/,'');}
+function counterpart(lang){
+  var f=fileOf(location.pathname);
+  if(location.protocol==='file:')return lang==='ja'?'ja/'+f:'../'+f;
+  var r=rootDir();
+  return lang==='ja'?r+'ja/'+f:r+f;
 }
-function load(url){
-  if(cache[url])return Promise.resolve(cache[url]);
-  return fetch(url,{credentials:'same-origin'}).then(function(r){
+function resolve(u){try{return new URL(u,location.href);}catch(e){return null;}}
+function hrefOf(u){var a=resolve(u);return a?a.href:null;}
+function pathOf(u){var a=resolve(u);return a?a.pathname:null;}
+function sameOrigin(u){var a=resolve(u);return !!a&&a.origin===location.origin;}
+function probe(href){
+  if(href in ready)return Promise.resolve(ready[href]);
+  if(location.protocol==='file:')return Promise.resolve(ready[href]=false);
+  return fetch(href,{method:'HEAD',credentials:'same-origin'})
+    .then(function(r){return ready[href]=!!r.ok;})
+    .catch(function(){return ready[href]=false;});
+}
+function load(href){
+  if(cache[href])return Promise.resolve(cache[href]);
+  return fetch(href,{credentials:'same-origin'}).then(function(r){
     if(!r.ok)throw new Error(r.status);return r.text();
-  }).then(function(t){cache[url]=t;return t;});
+  }).then(function(t){cache[href]=t;return t;});
 }
 var HEAD_SEL='meta[name="description"],meta[property^="og:"],meta[name^="twitter:"],link[rel="canonical"],link[rel="alternate"][hreflang],script[type="application/ld+json"]';
 function adoptHead(doc){
@@ -46,52 +53,54 @@ function adoptBody(doc){
   window.scrollTo(0,Math.min(y,max));
 }
 function warm(){
-  var url=counterpart(isJa()?'en':'ja');
-  probe(url).then(function(ok){if(ok)load(url).catch(function(){});});
+  var href=hrefOf(counterpart(isJa()?'en':'ja'));
+  if(!href)return;
+  probe(href).then(function(ok){if(ok)load(href).catch(function(){});});
 }
-function go(url,opts){
+function go(target,opts){
   opts=opts||{};
-  if(busy||!sameOrigin(url))return Promise.resolve(false);
-  if(pathOf(url)===current&&opts.push!==false)return Promise.resolve(true);
+  var href=hrefOf(target);
+  if(busy||!href||!sameOrigin(href))return Promise.resolve(false);
+  if(pathOf(href)===current&&opts.push!==false)return Promise.resolve(true);
   busy=true;
-  return load(url).then(function(html){
+  return load(href).then(function(html){
     var doc=new DOMParser().parseFromString(html,'text/html');
     if(!doc.body)throw new Error('empty document');
     adoptHead(doc);adoptBody(doc);
-    if(opts.push!==false)history.pushState({cr:url},'',url);
-    current=pathOf(url);
-    var handled=document.dispatchEvent(new CustomEvent('cr:page',{cancelable:true,detail:{url:url,lang:isJa()?'ja':'en'}}));
+    if(opts.push!==false)history.pushState({cr:href},'',href);
+    current=pathOf(href);
+    var handled=document.dispatchEvent(new CustomEvent('cr:page',{cancelable:true,detail:{url:href,lang:isJa()?'ja':'en'}}));
     busy=false;
-    if(!handled){location.assign(url);return false;}
+    if(!handled){location.assign(href);return false;}
     warm();return true;
   }).catch(function(){
     busy=false;
-    if(opts.push===false)location.reload();else location.assign(url);
+    if(opts.push===false)location.reload();else location.assign(href);
     return false;
   });
 }
 function targetFor(el){
   var explicit=el.getAttribute?el.getAttribute('data-lang-href'):null;
-  return explicit||counterpart(isJa()?'en':'ja');
+  return hrefOf(explicit||counterpart(isJa()?'en':'ja'));
 }
 function switcher(node){return node&&node.closest?node.closest('#langBtn,[data-lang-link]'):null;}
 document.addEventListener('click',function(e){
   var el=switcher(e.target);if(!el)return;
-  var url=targetFor(el);
-  if(ready[url]!==true)return;
-  e.preventDefault();e.stopImmediatePropagation();go(url);
+  var href=targetFor(el);
+  if(!href||ready[href]!==true)return;
+  e.preventDefault();e.stopImmediatePropagation();go(href);
 },true);
 function prefetch(e){
   var el=switcher(e.target);if(!el)return;
-  var url=targetFor(el);
-  probe(url).then(function(ok){if(ok)load(url).catch(function(){});});
+  var href=targetFor(el);if(!href)return;
+  probe(href).then(function(ok){if(ok)load(href).catch(function(){});});
 }
 document.addEventListener('pointerenter',prefetch,true);
 document.addEventListener('focusin',prefetch,true);
 window.addEventListener('popstate',function(e){
-  var url=(e.state&&e.state.cr)||(location.pathname+location.search);
-  if(!sameOrigin(url))return;
-  go(url,{push:false});
+  var target=(e.state&&e.state.cr)||location.href;
+  if(!sameOrigin(target))return;
+  go(target,{push:false});
 });
 if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:1500});else setTimeout(warm,600);
 window.CR_LANG={go:go,counterpart:counterpart,probe:probe,ready:ready};
