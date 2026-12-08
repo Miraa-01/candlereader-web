@@ -87,12 +87,12 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;ba
 /* the watercolor mark is transparent — on dark it always rests on paper, cleaned or not */
 :root[data-mode="dark"] .brand-mark{
   background:radial-gradient(120% 120% at 30% 18%,#FCF8FB,#F1E9EF 72%);
-  border:1px solid rgba(238,61,143,.32);border-radius:9px;padding:3px;
+  border:1px solid rgba(238,61,143,.32);border-radius:9px;padding:0.5px;
   mix-blend-mode:normal;filter:none;
   box-shadow:0 4px 12px rgba(0,0,0,.42),0 0 10px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.75)}
 :root[data-mode="dark"] .fbrand-mark{
   background:radial-gradient(120% 120% at 30% 18%,#FCF8FB,#F1E9EF 72%);
-  border:1px solid rgba(238,61,143,.28);border-radius:7px;padding:2px;
+  border:1px solid rgba(238,61,143,.28);border-radius:7px;padding:1px;
   mix-blend-mode:normal;filter:none;
   box-shadow:0 3px 9px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.7)}
 .brand b{font-family:var(--font-d);font-weight:600;font-size:18px;white-space:nowrap}
