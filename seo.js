@@ -1,5 +1,5 @@
-/* CandleReader — keeps canonical, social URL and language alternates aligned with the
-   real path. Each page already ships its own prose and metadata; nothing is translated. */
+/* CandleReader — SEO only. Each page ships its own title, description and structured
+   data; this keeps canonical, social URL and language alternates aligned with the path. */
 (function(){
 'use strict';
 var ORIGIN='https://candlereader.app';
@@ -10,8 +10,8 @@ function clean(){
   return ORIGIN+p;
 }
 function twin(u){
-  var p=u.replace(ORIGIN,'');
-  if(p.indexOf('/ja/')===0)return ORIGIN+(p==='/ja/'?'/':p.slice(4));
+  var p=u.slice(ORIGIN.length);
+  if(p.indexOf('/ja/')===0)return ORIGIN+'/'+p.slice(4);
   return ORIGIN+'/ja'+(p==='/'?'/':p);
 }
 function put(sel,attr,val){var el=document.head.querySelector(sel);if(el&&val!=null)el.setAttribute(attr,val);}

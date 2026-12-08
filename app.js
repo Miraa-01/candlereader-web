@@ -1,6 +1,6 @@
 /* CandleReader — chrome, preferences, widgets.
-   Language lives in the path (/ and /ja/); every page ships its own prose and metadata.
-   Counterparts resolve to a full path so /ja/ can never stack on itself. */
+   Language lives in the path (/ and /ja/). No translation happens here.
+   Counterparts resolve to a full path, so /ja/ can never stack into /ja/ja/. */
 'use strict';
 const store=(()=>{try{localStorage.setItem('__cr','1');localStorage.removeItem('__cr');return localStorage;}
   catch(e){try{sessionStorage.setItem('__cr','1');sessionStorage.removeItem('__cr');return sessionStorage;}
@@ -9,6 +9,12 @@ const fileOf=p=>p.split('/').pop()||'index.html';
 const inJaNow=()=>location.pathname.indexOf('/ja/')>-1;
 const pre=()=>inJaNow()?'../':'';
 const rootDir=()=>{const p=location.pathname,i=p.indexOf('/ja/');return i>-1?p.slice(0,i+1):p.replace(/[^/]*$/,'');};
+function counterpartFor(lang){
+  const f=fileOf(location.pathname);
+  if(location.protocol==='file:')return lang==='ja'?'ja/'+f:'../'+f;
+  const r=rootDir();
+  return lang==='ja'?r+'ja/'+f:r+f;
+}
 let LANG=inJaNow()?'ja':'en';
 document.documentElement.lang=LANG;
 const params=new URLSearchParams(location.search);
@@ -16,15 +22,9 @@ const params=new URLSearchParams(location.search);
   const want=params.get('ui');if(!want)return;
   const q=new URLSearchParams(params);q.delete('ui');
   const tail=(q.toString()?'?'+q:'')+location.hash;
-  const target=want==='ja'?counterpartFor('ja'):counterpartFor('en');
+  const target=counterpartFor(want==='ja'?'ja':'en');
   if(target&&target!==location.pathname)location.replace(target+tail);
 })();
-function counterpartFor(lang){
-  const f=fileOf(location.pathname);
-  if(location.protocol==='file:')return lang==='ja'?'ja/'+f:'../'+f;
-  const r=rootDir();
-  return lang==='ja'?r+'ja/'+f:r+f;
-}
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const THEMES=['porcelain','vesper','honey'];
@@ -89,7 +89,7 @@ function loadPrefs(){
   const fs=parseFloat(params.get('fs'));if(!isNaN(fs))S.font=Math.min(26,Math.max(13,fs));
   const ls=parseFloat(params.get('ls'));if(!isNaN(ls))S.lh=Math.min(2.6,Math.max(1.4,ls));
 }
-/* tab icon: image_icon_small.png alone, never cleaned, never raced */
+/* tab icon — image_icon_small.png alone, never cleaned, never raced */
 function iconLink(rel){
   let el=document.head.querySelector('link[rel="'+rel+'"]');
   if(!el){el=document.createElement('link');el.rel=rel;document.head.appendChild(el);}
@@ -282,6 +282,7 @@ function cleanMark(img){
     return out.toDataURL('image/png');
   }catch(e){return null;}
 }
+/* the watercolor mark dresses header, footer and headline — never the tab */
 function applyMark(src,raw){
   document.querySelectorAll('.brand > svg, footer .fbrand > svg').forEach(svg=>{
     const img=document.createElement('img');
