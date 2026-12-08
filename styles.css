@@ -81,11 +81,20 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;ba
 #scrollProg{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--honey));box-shadow:0 0 8px var(--accent-glow);z-index:2}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0;flex:none}
 .brand svg{color:var(--accent);filter:drop-shadow(0 0 6px var(--accent-glow));flex:none}
-.brand-mark{width:30px;height:30px;object-fit:contain;flex:none;filter:drop-shadow(0 0 7px var(--accent-glow))}
-.fbrand-mark{width:24px;height:24px;object-fit:contain;filter:drop-shadow(0 0 5px var(--accent-glow))}
+.brand-mark{width:30px;height:30px;box-sizing:border-box;object-fit:contain;flex:none;filter:drop-shadow(0 0 7px var(--accent-glow))}
+.fbrand-mark{width:24px;height:24px;box-sizing:border-box;object-fit:contain;filter:drop-shadow(0 0 5px var(--accent-glow))}
 .mark-raw{mix-blend-mode:multiply}
-:root[data-mode="dark"] .mark-raw{mix-blend-mode:normal;background:#F6F1F6;border-radius:8px;padding:3px}
-:root[data-mode="dark"] .brand-mark.mark-raw{filter:drop-shadow(0 0 7px var(--accent-glow))}
+/* the watercolor mark is transparent — on dark it always rests on paper, cleaned or not */
+:root[data-mode="dark"] .brand-mark{
+  background:radial-gradient(120% 120% at 30% 18%,#FCF8FB,#F1E9EF 72%);
+  border:1px solid rgba(238,61,143,.32);border-radius:9px;padding:3px;
+  mix-blend-mode:normal;filter:none;
+  box-shadow:0 4px 12px rgba(0,0,0,.42),0 0 10px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.75)}
+:root[data-mode="dark"] .fbrand-mark{
+  background:radial-gradient(120% 120% at 30% 18%,#FCF8FB,#F1E9EF 72%);
+  border:1px solid rgba(238,61,143,.28);border-radius:7px;padding:2px;
+  mix-blend-mode:normal;filter:none;
+  box-shadow:0 3px 9px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.7)}
 .brand b{font-family:var(--font-d);font-weight:600;font-size:18px;white-space:nowrap}
 .brand .sub{font-family:var(--font-m);font-size:10.5px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;border-left:1px solid var(--line);padding-left:10px;white-space:nowrap}
 .topnav{display:flex;align-items:center;gap:2px;margin-left:auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
