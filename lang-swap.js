@@ -1,6 +1,7 @@
 /* CandleReader — instant language switching between real static pages.
-   Every target is resolved once to a full href, so a relative path can never be
-   re-resolved from inside /ja/ and stack into /ja/ja/. */
+   Targets resolve once to a full href, so /ja/ can never stack into /ja/ja/.
+   A handler claims the swap with preventDefault() (or detail.claimed = true);
+   only an unclaimed swap falls back to an ordinary page turn. */
 (function(){
 'use strict';
 var cache=Object.create(null),ready=Object.create(null),busy=false;
@@ -69,9 +70,12 @@ function go(target,opts){
     adoptHead(doc);adoptBody(doc);
     if(opts.push!==false)history.pushState({cr:href},'',href);
     current=pathOf(href);
-    var handled=document.dispatchEvent(new CustomEvent('cr:page',{cancelable:true,detail:{url:href,lang:isJa()?'ja':'en'}}));
+    var detail={url:href,lang:isJa()?'ja':'en',claimed:false};
+    var evt=new CustomEvent('cr:page',{cancelable:true,detail:detail});
+    document.dispatchEvent(evt);
+    var claimed=evt.defaultPrevented||detail.claimed===true;
     busy=false;
-    if(!handled){location.assign(href);return false;}
+    if(!claimed){location.assign(href);return false;}
     warm();return true;
   }).catch(function(){
     busy=false;
