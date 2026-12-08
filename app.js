@@ -1,6 +1,5 @@
-/* CandleReader — chrome, preferences, widgets.
-   Language lives in the path (/ and /ja/). No translation happens here.
-   Counterparts resolve to a full path, so /ja/ can never stack into /ja/ja/. */
+/* CandleReader — chrome, preferences, widgets. Language lives in the path (/ and /ja/).
+   Announces CR_PAGE_READY and exposes live state so a swap can never drop the night. */
 'use strict';
 const store=(()=>{try{localStorage.setItem('__cr','1');localStorage.removeItem('__cr');return localStorage;}
   catch(e){try{sessionStorage.setItem('__cr','1');sessionStorage.removeItem('__cr');return sessionStorage;}
@@ -89,7 +88,18 @@ function loadPrefs(){
   const fs=parseFloat(params.get('fs'));if(!isNaN(fs))S.font=Math.min(26,Math.max(13,fs));
   const ls=parseFloat(params.get('ls'));if(!isNaN(ls))S.lh=Math.min(2.6,Math.max(1.4,ls));
 }
-/* tab icon — image_icon_small.png alone, never cleaned, never raced */
+window.CR_STATE=()=>({mode:MODE,calm:CALM,theme:S.theme,bl:S.lang,fs:S.font,ls:S.lh});
+window.CR_RESTORE=s=>{
+  if(!s)return;
+  MODE=s.mode==='dark'?'dark':'light';CALM=!!s.calm;
+  if(THEMES.includes(s.theme))S.theme=s.theme;
+  if(s.bl==='jp'||s.bl==='en')S.lang=s.bl;
+  if(s.fs)S.font=s.fs;if(s.ls)S.lh=s.ls;
+  applyMode();applyCalm();syncThemeUI();
+  if($('specPage')){specContent();specType();syncLangUI();}
+  if($('dPage')){samplerContent();samplerTheme();}
+  savePrefs();
+};
 function iconLink(rel){
   let el=document.head.querySelector('link[rel="'+rel+'"]');
   if(!el){el=document.createElement('link');el.rel=rel;document.head.appendChild(el);}
@@ -282,7 +292,6 @@ function cleanMark(img){
     return out.toDataURL('image/png');
   }catch(e){return null;}
 }
-/* the watercolor mark dresses header, footer and headline — never the tab */
 function applyMark(src,raw){
   document.querySelectorAll('.brand > svg, footer .fbrand > svg').forEach(svg=>{
     const img=document.createElement('img');
@@ -328,11 +337,16 @@ function bootOnce(){
   window.addEventListener('pagehide',savePrefs);
   let tick=false;
   window.addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{onScroll();tick=false;});},{passive:true});
-  document.addEventListener('cr:page',e=>{e.preventDefault();initPage();});
+  document.addEventListener('cr:page',e=>{
+    e.preventDefault();
+    if(e.detail)e.detail.claimed=true;
+    initPage();
+  });
+  window.CR_PAGE_READY=true;
   if(!document.querySelector('script[data-cr-swap]')){
     const s=document.createElement('script');
     s.src=pre()+'lang-swap.js';s.defer=true;s.setAttribute('data-cr-swap','');
-    document.body.appendChild(s);}
+    document.head.appendChild(s);}
 }
 function initPage(){
   LANG=inJaNow()?'ja':'en';
