@@ -1,5 +1,5 @@
 /* CandleReader — chrome, preferences, widgets. Language lives in the path (/ and /ja/).
-   Announces CR_PAGE_READY and exposes live state so a swap can never drop the night. */
+   Mode and calm are already on <html> before first paint; this only keeps them in step. */
 'use strict';
 const store=(()=>{try{localStorage.setItem('__cr','1');localStorage.removeItem('__cr');return localStorage;}
   catch(e){try{sessionStorage.setItem('__cr','1');sessionStorage.removeItem('__cr');return sessionStorage;}
@@ -205,7 +205,7 @@ function applyMode(){
   if(b){const dark=MODE==='dark';b.setAttribute('aria-pressed',String(dark));
     b.title=dark?t('toLight'):t('toDark');b.setAttribute('aria-label',b.title);}}
 function applyCalm(){
-  document.body.classList.toggle('calm',CALM);
+  document.documentElement.classList.toggle('calm',CALM);
   const b=$('calmBtn');if(!b)return;
   b.setAttribute('aria-pressed',String(CALM));b.classList.toggle('lit',!CALM);
   b.title=CALM?t('calmOn'):t('calmOff');b.setAttribute('aria-label',b.title);

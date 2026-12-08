@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){try{var q=new URLSearchParams(location.search),m=q.get('mode');
+if(m!=='dark'&&m!=='light'){var p=JSON.parse(localStorage.getItem('cr-site')||'null');
+m=(p&&p.mode==='dark')?'dark':(p&&p.mode==='light')?'light':(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}
+var r=document.documentElement;r.setAttribute('data-mode',m);
+var c=q.has('calm')?q.get('calm')==='1':!(p&&p.calm===false);if(c)r.classList.add('calm');}catch(e){}})();</script>
+<style>html{background:#F4EFF4}html[data-mode="dark"]{background:#14111C}</style>
 <title>Platforms &amp; privacy — CandleReader</title>
 <meta name="description" content="CandleReader on Android via Google Play for $6.99, with a Windows desktop edition coming soon. Works entirely offline; no personal data collected.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">

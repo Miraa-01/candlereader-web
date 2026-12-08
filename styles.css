@@ -43,7 +43,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:var(--paper-bg)}
 body{background:var(--paper-bg);color:var(--ink);font-family:var(--font-b);font-size:15.5px;line-height:1.6;overflow-x:hidden;padding-top:var(--header-h);
   background-image:radial-gradient(900px 480px at 88% -6%,var(--washA),transparent 60%),radial-gradient(760px 420px at -8% 24%,var(--washB),transparent 60%),radial-gradient(820px 460px at 60% 108%,var(--washC),transparent 62%);
   transition:background-color .35s,color .35s}
@@ -72,9 +72,9 @@ body::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;o
 @keyframes emberRise{0%{transform:translateY(0) translateX(0);opacity:0}8%{opacity:.7}55%{opacity:.4;transform:translateY(-55vh) translateX(18px)}100%{transform:translateY(-108vh) translateX(-12px);opacity:0}}
 @keyframes flick{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.07) translateY(-.4px)}}
 .brand svg,.brand-mark{animation:flick 3.4s ease-in-out infinite;transform-origin:50% 90%}
-body.calm #embers span{animation-play-state:paused;opacity:0}
-body.calm .blob{animation-play-state:paused}
-body.calm .brand svg,body.calm .brand-mark{animation:none}
+:root.calm #embers span{animation-play-state:paused;opacity:0}
+:root.calm .blob{animation-play-state:paused}
+:root.calm .brand svg,:root.calm .brand-mark{animation:none}
 @media (prefers-reduced-motion:reduce){#embers,.blob,.brand svg,.brand-mark{animation:none!important}*{transition:none!important}[data-reveal]{opacity:1!important;transform:none!important}}
 header{position:fixed;top:0;left:0;right:0;height:var(--header-h);z-index:100;display:flex;flex-wrap:nowrap;align-items:center;gap:12px;padding:0 clamp(12px,3vw,34px);background:var(--header-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent-line) 22%,var(--hairB) 55%,var(--accent-line) 80%,transparent)}
@@ -87,12 +87,12 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;ba
 /* the watercolor mark is transparent — on dark it always rests on paper, cleaned or not */
 :root[data-mode="dark"] .brand-mark{
   background:radial-gradient(120% 120% at 30% 18%,#FCF8FB,#F1E9EF 72%);
-  border:1px solid rgba(238,61,143,.32);border-radius:9px;padding:0.5px;
+  border:1px solid rgba(238,61,143,.32);border-radius:9px;padding:.5px;
   mix-blend-mode:normal;filter:none;
   box-shadow:0 4px 12px rgba(0,0,0,.42),0 0 10px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.75)}
 :root[data-mode="dark"] .fbrand-mark{
   background:radial-gradient(120% 120% at 30% 18%,#FCF8FB,#F1E9EF 72%);
-  border:1px solid rgba(238,61,143,.28);border-radius:7px;padding:1px;
+  border:1px solid rgba(238,61,143,.28);border-radius:7px;padding:0;
   mix-blend-mode:normal;filter:none;
   box-shadow:0 3px 9px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.7)}
 .brand b{font-family:var(--font-d);font-weight:600;font-size:18px;white-space:nowrap}

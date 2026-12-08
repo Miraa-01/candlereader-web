@@ -2,6 +2,12 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){try{var q=new URLSearchParams(location.search),m=q.get('mode');
+if(m!=='dark'&&m!=='light'){var p=JSON.parse(localStorage.getItem('cr-site')||'null');
+m=(p&&p.mode==='dark')?'dark':(p&&p.mode==='light')?'light':(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}
+var r=document.documentElement;r.setAttribute('data-mode',m);
+var c=q.has('calm')?q.get('calm')==='1':!(p&&p.calm===false);if(c)r.classList.add('calm');}catch(e){}})();</script>
+<style>html{background:#F4EFF4}html[data-mode="dark"]{background:#14111C}</style>
 <title>CandleReader — 日本語EPUBリーダー</title>
 <meta name="description" content="CandleReader は、おしゃれで居心地のよい日本語EPUBリーダー。漢字の脇に自動ふりがな、ページを離れないポップアップ辞書、そして本物の縦書き。Android は $6.99。">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
