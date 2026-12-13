@@ -293,11 +293,20 @@ function cleanMark(img){
   }catch(e){return null;}
 }
 function applyMark(src,raw){
-  document.querySelectorAll('.brand > svg, footer .fbrand > svg').forEach(svg=>{
-    const img=document.createElement('img');
-    img.src=src;img.alt='CandleReader';
-    img.className=(svg.closest('footer')?'fbrand-mark':'brand-mark')+(raw?' mark-raw':'');
-    svg.replaceWith(img);
+  document.querySelectorAll('.brand, footer .fbrand').forEach(host=>{
+    const inFoot=!!host.closest('footer');
+    let img=host.querySelector('img.brand-mark, img.fbrand-mark');
+    const svg=host.querySelector('svg');
+    if(!img){
+      if(!svg)return;
+      img=document.createElement('img');
+      img.alt='CandleReader';
+      svg.replaceWith(img);
+    }
+    img.className=(inFoot?'fbrand-mark':'brand-mark')+(raw?' mark-raw':'');
+    img.src=src;
+    img.hidden=false;
+    if(svg)svg.hidden=true;
   });
   const slot=$('heroMark');
   if(slot){slot.innerHTML='';
