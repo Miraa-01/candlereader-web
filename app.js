@@ -34,8 +34,11 @@ function counterpartFor(lang){
   if(lang==='zh-tw')return r+'zh-tw/'+f;
   return r+f;
 }
-function siblingUrls(){
-  return {en:counterpartFor('en'),ja:counterpartFor('ja'),'zh-tw':counterpartFor('zh-tw')};
+function nextLang(){
+  const cur=currentLang();
+  if(cur==='en')return 'ja';
+  if(cur==='ja')return 'zh-tw';
+  return 'en';
 }
 
 let LANG=currentLang();
@@ -73,24 +76,21 @@ const UI={
       calmed:'Ambience calmed — still light',restored:'Ambience restored — drifting light',
       comfort:'Comfort · ',reset:'Specimen reset',menu:'Open navigation',close:'Close navigation',
       lookup:'Look up ',dnJp:'Japanese lookup · stays inside the book',dnEn:'English→Japanese lookup · stays inside the book',
-      prefs:'Reading preferences',langBtn:'Language: English — open menu to switch',
-      langMenu:'Switch language',en:'English',ja:'日本語','zh-tw':'繁體中文'},
+      prefs:'Reading preferences',langBtn:'Language: English — tap to switch to 日本語'},
   ja:{toDark:'ライト：ダークに切り替え',toLight:'ダーク：ライトに切り替え',
       calmOff:'揺らめき：止める',calmOn:'揺らめき：静止中 — 戻す',
       night:'夜のページ — 蝋燭の墨',day:'昼のページ — 水彩の紙',
       calmed:'揺らめきを止めました',restored:'揺らめきを戻しました',
       comfort:'心地よさ · ',reset:'見本をリセットしました',menu:'ナビゲーションを開く',close:'ナビゲーションを閉じる',
       lookup:'調べる：',dnJp:'日本語の調べもの · 本の中に留まります',dnEn:'英和の調べもの · 本の中に留まります',
-      prefs:'読書の設定',langBtn:'言語：日本語 — 切り替えメニューを開く',
-      langMenu:'言語を切り替え',en:'English',ja:'日本語','zh-tw':'繁體中文'},
+      prefs:'読書の設定',langBtn:'言語：日本語 — タップで繁中に切り替え'},
   'zh-tw':{toDark:'淺色：切換至深色',toLight:'深色：切換至淺色',
       calmOff:'氛圍：讓背景更寧靜',calmOn:'氛圍：靜謐中 — 恢復動態',
       night:'深色頁面 — 燭光墨色',day:'淺色頁面 — 水彩紙張',
       calmed:'氛圍已靜謐',restored:'氛圍已恢復',
       comfort:'舒適 · ',reset:'樣本已重置',menu:'開啟導覽',close:'關閉導覽',
       lookup:'查詢：',dnJp:'日文查詢 · 留在書中',dnEn:'英日查詢 · 留在書中',
-      prefs:'閱讀偏好設定',langBtn:'語言：繁體中文 — 開啟選單切換',
-      langMenu:'切換語言',en:'English',ja:'日本語','zh-tw':'繁體中文'}
+      prefs:'閱讀偏好設定',langBtn:'語言：繁體中文 — 點擊切換至 English'}
 };
 const t=k=>UI[LANG][k];
 function prefsQuery(){
@@ -159,26 +159,6 @@ function applyFavicon(){
   };
   tryAt(0);
 }
-let langMenuOpen=false;
-function setLangMenu(open){
-  langMenuOpen=open;
-  const menu=$('langMenu'),btn=$('langBtn');
-  if(menu){menu.hidden=!open;menu.classList.toggle('on',open);}
-  if(btn)btn.setAttribute('aria-expanded',String(open));
-}
-function syncLangMenu(){
-  const menu=$('langMenu');if(!menu)return;
-  const siblings=siblingUrls();
-  const q=prefsQuery();
-  menu.querySelectorAll('[data-lang]').forEach(a=>{
-    const l=a.dataset.lang;
-    const on=l===LANG;
-    a.href=siblings[l]+q;
-    a.classList.toggle('on',on);
-    a.setAttribute('aria-current',on?'true':'false');
-    a.textContent=t(l);
-  });
-}
 function applyChrome(){
   const page=document.body.dataset.page;
   const lb=$('langBtn');
@@ -187,12 +167,11 @@ function applyChrome(){
     lb.textContent=codes[LANG];
     lb.title=t('langBtn');
     lb.setAttribute('aria-label',t('langBtn'));
-    lb.setAttribute('aria-haspopup','true');
   }
   const pr=$('prefs');if(pr){pr.title=t('prefs');pr.setAttribute('aria-label',t('prefs'));}
   const bg=$('burger');if(bg)bg.setAttribute('aria-label',t('menu'));
   const dc=$('dclose');if(dc)dc.setAttribute('aria-label',t('close'));
-  applyMode();applyCalm();setCurrent(page);syncLangMenu();
+  applyMode();applyCalm();setCurrent(page);
   if($('specPage')){specContent();specType();syncLangUI();}
   syncThemeUI();
   if($('dPage')){samplerContent();samplerTheme();}
@@ -205,25 +184,14 @@ function makePrefs(){
   const wrap=document.createElement('div');
   wrap.className='prefs';wrap.id='prefs';wrap.setAttribute('role','group');
 
-  /* Language dropdown */
-  const langWrap=document.createElement('div');
-  langWrap.className='lang-wrap';
+  /* Language cycling button */
   const lang=document.createElement('button');
   lang.type='button';lang.id='langBtn';lang.className='prefs-btn lang';
-  lang.setAttribute('aria-expanded','false');lang.setAttribute('aria-haspopup','true');
   const codes={en:'EN',ja:'日本語','zh-tw':'繁中'};
   lang.textContent=codes[LANG];
-  const menu=document.createElement('div');
-  menu.id='langMenu';menu.className='lang-menu';menu.hidden=true;menu.setAttribute('role','menu');
-  ['en','ja','zh-tw'].forEach(l=>{
-    const a=document.createElement('a');
-    a.dataset.lang=l;a.setAttribute('role','menuitem');a.href='#';
-    a.textContent=t(l);
-    a.addEventListener('click',e=>{e.preventDefault();setLangMenu(false);savePrefs();});
-    menu.appendChild(a);
-  });
-  langWrap.appendChild(lang);langWrap.appendChild(menu);
-  wrap.appendChild(langWrap);
+  lang.title=t('langBtn');
+  lang.setAttribute('aria-label',t('langBtn'));
+  wrap.appendChild(lang);
 
   /* Mode toggle */
   const mode=document.createElement('button');
@@ -244,7 +212,8 @@ function makePrefs(){
     calm.onclick=()=>{CALM=!CALM;applyCalm();savePrefs();onScroll();toast(CALM?t('calmed'):t('restored'));};
   }
 
-  lang.onclick=()=>setLangMenu(!langMenuOpen);
+  /* Language cycles to next */
+  lang.onclick=()=>{location.assign(counterpartFor(nextLang())+prefsQuery());};
   mode.onclick=()=>{MODE=MODE==='dark'?'light':'dark';applyMode();savePrefs();toast(MODE==='dark'?t('night'):t('day'));};
 }
 const COLS=[
@@ -414,14 +383,11 @@ function bootOnce(){
   if(booted)return;booted=true;
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'){
-      if(langMenuOpen)setLangMenu(false);
       if(drawerOpen)setDrawer(false);
       closeAllPops();
     }
   });
   document.addEventListener('click',e=>{
-    /* Close lang menu on outside click */
-    if(langMenuOpen&&!e.target.closest('.lang-wrap'))setLangMenu(false);
     const c=e.target.closest('[data-close]');
     if(c){closePop($(c.dataset.close));return;}
     if(!e.target.closest('.dict')&&!e.target.closest('[data-w]'))closeAllPops();});

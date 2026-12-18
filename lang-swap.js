@@ -14,6 +14,12 @@ function currentLang(){
   if(p.indexOf('/zh-tw/')>-1||p.endsWith('/zh-tw'))return 'zh-tw';
   return 'en';
 }
+function nextLang(){
+  var cur=currentLang();
+  if(cur==='en')return 'ja';
+  if(cur==='ja')return 'zh-tw';
+  return 'en';
+}
 function rootDir(){
   var p=location.pathname;
   var jaIdx=p.indexOf('/ja/');
@@ -23,6 +29,7 @@ function rootDir(){
   return p.replace(/[^/]*$/,'');
 }
 function counterpart(lang){
+  lang=lang||nextLang();
   var f=fileOf(location.pathname);
   if(location.protocol==='file:'){
     if(lang==='ja')return 'ja/'+f;
@@ -129,33 +136,27 @@ function go(target,opts){
   });
 }
 function targetFor(el){
-  /* Language menu links carry their own href */
-  if(el.tagName==='A'&&el.closest('.lang-menu'))return el.href;
   var explicit=el.getAttribute?el.getAttribute('data-lang-href'):null;
-  return explicit||counterpart('en');
+  return explicit||counterpart();
 }
 function switcher(node){
-  return node&&node.closest?node.closest('.lang-menu a,#langBtn,[data-lang-link]'):null;
+  return node&&node.closest?node.closest('#langBtn,[data-lang-link]'):null;
 }
 document.addEventListener('click',function(e){
   if(window.CR_PAGE_READY!==true)return;
   var el=switcher(e.target);if(!el)return;
-  /* The langBtn itself just toggles the menu; let app.js handle it */
-  if(el.id==='langBtn')return;
-  var target=targetFor(el);
-  /* Prevent default navigation immediately, then try instant swap */
+  var target=targetFor(el),key=keyOf(target);
+  if(!key||!sameOrigin(target))return;
   e.preventDefault();
-  e.stopPropagation();
-  /* Try instant swap if cached, otherwise fall back to normal navigation */
-  var key=keyOf(target);
-  if(key&&ready[key]===true){
+  e.stopImmediatePropagation();
+  if(ready[key]===true){
     go(target);
   }else{
-    location.assign(target);
+    location.assign(navHref(target));
   }
 },true);
 function prefetch(e){
-  var el=switcher(e.target);if(!el||el.id==='langBtn')return;
+  var el=switcher(e.target);if(!el)return;
   var key=keyOf(targetFor(el));if(!key)return;
   probe(key).then(function(ok){if(ok)load(key).catch(function(){});});
 }
