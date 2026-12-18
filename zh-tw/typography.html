@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){try{var q=new URLSearchParams(location.search),m=q.get('mode');
+if(m!=='dark'&&m!=='light'){var p=JSON.parse(localStorage.getItem('cr-site')||'null');
+m=(p&&p.mode==='dark')?'dark':(p&&p.mode==='light')?'light':(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}
+var r=document.documentElement;r.setAttribute('data-mode',m);
+var c=q.has('calm')?q.get('calm')==='1':!(p&&p.calm===false);if(c)r.classList.add('calm');}catch(e){}})();</script>
+<style>html{background:#F4EFF4}html[data-mode="dark"]{background:#14111C}</style>
+<title>日文排版 — 振假名、直書與辭典 | CandleReader</title>
+<meta name="description" content="了解CandleReader如何設定頁面：注音伴隨文字、由右至左的直行欄位，以及可在瀏覽器中試用的彈出式辭典。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="DucknGoose"><meta name="application-name" content="CandleReader">
+<meta name="apple-mobile-web-app-title" content="CandleReader">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F4EFF4">
+<link rel="canonical" href="https://candlereader.app/zh-tw/typography.html">
+<link rel="alternate" hreflang="en" href="https://candlereader.app/typography.html">
+<link rel="alternate" hreflang="ja" href="https://candlereader.app/ja/typography.html">
+<link rel="alternate" hreflang="zh-TW" href="https://candlereader.app/zh-tw/typography.html">
+<link rel="alternate" hreflang="x-default" href="https://candlereader.app/typography.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CandleReader">
+<meta property="og:title" content="日文排版 — 振假名、直書與辭典 | CandleReader">
+<meta property="og:description" content="注音伴隨文字、由右至左的直行欄位，以及可在瀏覽器中試用的彈出式辭典。">
+<meta property="og:url" content="https://candlereader.app/zh-tw/typography.html">
+<meta property="og:image" content="https://candlereader.app/image_icon.png">
+<meta property="og:image:alt" content="CandleReader — 水彩火焰與翻開的書本">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="日文排版 — 振假名、直書與辭典 | CandleReader">
+<meta name="twitter:description" content="注音伴隨文字、由右至左的直行欄位，以及可在瀏覽器中試用的彈出式辭典。">
+<meta name="twitter:image" content="https://candlereader.app/image_icon.png">
+<link rel="icon" type="image/png" sizes="480x480" href="/image_icon_small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json" id="cr-ld">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","@id":"https://candlereader.app/zh-tw/typography.html#webpage","url":"https://candlereader.app/zh-tw/typography.html","name":"日文排版 — 振假名、直書與辭典 | CandleReader","description":"了解CandleReader如何設定頁面：注音伴隨文字、由右至左的直行欄位，以及可在瀏覽器中試用的彈出式辭典。","inLanguage":"zh-TW","isPartOf":{"@type":"WebSite","@id":"https://candlereader.app/#website","url":"https://candlereader.app/","name":"CandleReader"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://candlereader.app/zh-tw/"},{"@type":"ListItem","position":2,"name":"排版","item":"https://candlereader.app/zh-tw/typography.html"}]}
+]}
+</script>
+<script src="seo.js" defer></script>
+</head>
+<body data-page="typography">
+<a class="skip" href="#main">跳至內容</a>
+<div class="bg" aria-hidden="true"><div class="blob-wrap bw1"><div class="blob"></div></div><div class="blob-wrap bw2"><div class="blob"></div></div><div class="blob-wrap bw3"><div class="blob"></div></div><div id="embers"></div></div>
+<header>
+  <a class="brand" href="index.html">
+    <img class="brand-mark mark-raw" src="/image_icon.png" alt="CandleReader" width="22" height="22" decoding="async"
+         onerror="var n=(+this.dataset.t||0)+1;this.dataset.t=n;if(n===1)this.src='image_icon.png';else if(n===2)this.src='../image_icon.png';else{this.hidden=true;this.nextElementSibling.hidden=false;}">
+    <span class="brand-fallback" style="display:inline-grid;place-items:center" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+        <path d="M12 2.7C13.8 4.7 14.5 5.6 14.5 6.9A2.5 2.5 0 1 1 9.5 6.9C9.5 5.6 10.2 4.7 12 2.7Z" fill="currentColor"/>
+        <path d="M8.9 11.6h6.2v8.8H8.9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M5.8 20.4h12.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <b>CandleReader</b><span class="sub">排版</span>
+  </a>
+  <nav class="topnav" aria-label="頁面"><a data-nav="home" href="index.html">首頁</a><a data-nav="features" href="features.html">功能</a><a data-nav="typography" href="typography.html">排版</a><a data-nav="extras" href="extras.html">額外</a><a data-nav="platforms" href="platforms.html">平台</a><a data-nav="faq" href="faq.html">常見問題</a></nav>
+  <div class="actions">
+    <button class="btn btn-g btn-sm" id="calmBtn" aria-pressed="false" title="讓背景氛圍更寧靜"><span class="lbl">靜謐</span></button>
+    <a class="btn btn-p btn-sm" href="https://play.google.com/store/apps/details?id=com.duckngoose.candlereader" target="_blank" rel="noopener">下載<span class="price"> · $6.99</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="開啟導覽"><span></span><span></span><span></span></button>
+  </div>
+  <div id="scrollProg" aria-hidden="true"></div>
+</header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="網站導覽">
+  <div class="dhead"><span class="t">導覽 · 目次</span><button class="dclose" id="dclose" aria-label="關閉導覽">✕</button></div>
+  <nav>
+    <a class="dlink" data-nav="home" href="index.html"><span class="t">首頁</span><span class="j">表紙</span></a>
+    <a class="dlink" data-nav="features" href="features.html"><span class="t">功能</span><span class="j">機能</span></a>
+    <a class="dlink" data-nav="typography" href="typography.html"><span class="t">排版</span><span class="j">組版</span></a>
+    <a class="dlink" data-nav="extras" href="extras.html"><span class="t">額外</span><span class="j">仕立て</span></a>
+    <a class="dlink" data-nav="platforms" href="platforms.html"><span class="t">平台</span><span class="j">対応</span></a>
+    <a class="dlink" data-nav="faq" href="faq.html"><span class="t">常見問題</span><span class="j">質問</span></a>
+  </nav>
+  <div class="dfoot"><a class="btn btn-p" href="https://play.google.com/store/apps/details?id=com.duckngoose.candlereader" target="_blank" rel="noopener">前往Google Play取得 ↗</a><span class="btn btn-s soon"><span class="soon-main">Windows</span><span class="soon-sub">桌面版即將推出。</span></span></div>
+</aside>
+<button id="toTop" aria-label="回到頂端">↑</button>
+<main id="main">
+<section class="page-head">
+  <div class="sec-head" data-reveal><p class="eyebrow">排版與工具 · 組版</p><h2>頁面的運作方式</h2><p class="lede">閱讀體驗的示意圖，加上可輕點操作的辭典樣本。它們僅說明運作方式——實際的應用程式比任何網頁所能呈現的都要豐富得多。</p></div>
+  <div class="diag-grid">
+    <article class="diag" data-reveal>
+      <h3>注音伴隨文字</h3>
+      <div class="box snug"><span class="tag">自動注音</span><div class="ruby-demo"><span class="v"><ruby>猫<rt>ねこ</rt></ruby></span></div></div>
+      <ul class="anatomy"><li><i class="k-base"></i>基底文字——您實際閱讀的漢字</li><li><i class="k-read"></i>注音——位在右側，獨立呈現</li></ul>
+      <p class="cap">日文閱讀採用直書，讀音始終位於欄位旁，絕不在上方或下方。它會自動出現——無需開啟任何設定。</p>
+    </article>
+    <article class="diag" data-reveal style="--d:90ms">
+      <h3>版面隨語言調整</h3>
+      <div class="box"><span class="tag">自動</span>
+        <div class="dir-demo">
+          <div class="dir"><span class="arr" style="top:8px;right:10px">⟵ 欄位</span><div class="cols"><i style="height:70%"></i><i style="height:92%"></i><i style="height:80%"></i></div><small>日文書籍 · 直書</small></div>
+          <div class="dir"><span class="arr" style="top:8px;right:10px">↓ 行</span><div class="rows"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i><i style="width:60%"></i></div><small>英文書籍 · 橫書</small></div>
+        </div>
+      </div>
+      <p class="cap">日文書籍以由右至左的直行欄位開啟，如同印刷書籍；英文書籍以橫行開啟。依照書籍自動選擇，無需切換。</p>
+    </article>
+    <article class="diag" data-reveal style="--d:180ms">
+      <h3>辭典無需離開頁面</h3>
+      <div class="box"><span class="tag">查詢</span>
+        <ol class="flow">
+          <li><b>輕點任何字詞或漢字</b><span>頁面會在原處識別選取內容</span></li>
+          <li><b>彈出式釋義出現</b><span>日文定義，或針對普通書籍的英日辭典</span></li>
+          <li><b>關閉並繼續閱讀</b><span>您的位置、主題和頁面都不會移動</span></li>
+        </ol>
+      </div>
+      <p class="cap">不用切換應用程式、不用複製貼上、不會遺漏段落——查詢是頁面上的一層，而非離開頁面。在下方試試看。</p>
+    </article>
+  </div>
+  <div class="sampler" data-reveal>
+    <div class="head">
+      <span class="t">彈出式辭典 · 樣本</span>
+      <div class="seg" id="dLangSeg"><button data-dlang="jp" class="on">日文書籍</button><button data-dlang="en">英文書籍</button></div>
+      <span class="hint">輕點虛線字詞——彈出式辭典會留在頁面中 · 主題隨您儲存的設定</span>
+    </div>
+    <div class="dpage rs" data-theme="porcelain" id="dPage">
+      <div class="dinner" id="dInner"></div>
+      <div class="dict" id="dict" role="dialog" aria-modal="false" aria-label="辭典彈出式樣本">
+        <button data-close="dict" aria-label="關閉辭典">✕</button>
+        <div class="dw"></div><div class="dr"></div><div class="dg"></div><div class="dn">彈出式辭典 · 留在書中</div>
+      </div>
+    </div>
+    <div class="diag-note"><b>示意性釋義</b><p>樣本中的少數詞條代表應用程式的完整辭典；日文書籍查詢日文，英文書籍使用英日彈出式辭典。</p></div>
+  </div>
+</section>
+<div class="get" data-reveal>
+  <div class="txt"><p class="eyebrow">取得 · 入手</p><h2>點亮蠟燭，打開書本。</h2><p class="lede">一次購買，你的書櫃，以及為你的舒適打造的閱讀體驗——搭配讓人安心的日文排版。</p></div>
+  <div class="cta"><a class="btn btn-p" href="https://play.google.com/store/apps/details?id=com.duckngoose.candlereader" target="_blank" rel="noopener">Google Play · $6.99 ↗</a><span class="btn btn-s soon"><span class="soon-main">Windows</span><span class="soon-sub">桌面版即將推出。</span></span></div>
+</div>
+</main>
+<footer>
+  <span class="fbrand">
+    <img class="fbrand-mark mark-raw" src="/image_icon.png" alt="CandleReader" width="20" height="20" decoding="async"
+         onerror="var n=(+this.dataset.t||0)+1;this.dataset.t=n;if(n===1)this.src='image_icon.png';else if(n===2)this.src='../image_icon.png';else{this.hidden=true;this.nextElementSibling.hidden=false;}">
+    <span class="brand-fallback" style="display:inline-grid;place-items:center" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+        <path d="M12 2.7C13.8 4.7 14.5 5.6 14.5 6.9A2.5 2.5 0 1 1 9.5 6.9C9.5 5.6 10.2 4.7 12 2.7Z" fill="currentColor"/>
+        <path d="M8.9 11.6h6.2v8.8H8.9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M5.8 20.4h12.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </span>CandleReader</span>
+  <small>© 2026 DUCKNGOOSE</small><a href="index.html">首頁</a><a href="extras.html">額外</a><a href="faq.html">常見問題</a><a href="mailto:espair.x@gmail.com">支援 ✉</a>
+  <span class="warm">為深夜閱讀與柔和燈光而生。</span>
+</footer>
+<div id="toasts" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
