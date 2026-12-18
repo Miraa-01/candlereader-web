@@ -142,13 +142,17 @@ document.addEventListener('click',function(e){
   var el=switcher(e.target);if(!el)return;
   /* The langBtn itself just toggles the menu; let app.js handle it */
   if(el.id==='langBtn')return;
-  var target=targetFor(el),key=keyOf(target);
-  if(!key)return;
-  probe(key).then(function(ok){
-    if(!ok)return;
-    e.preventDefault();e.stopImmediatePropagation();
+  var target=targetFor(el);
+  /* Prevent default navigation immediately, then try instant swap */
+  e.preventDefault();
+  e.stopPropagation();
+  /* Try instant swap if cached, otherwise fall back to normal navigation */
+  var key=keyOf(target);
+  if(key&&ready[key]===true){
     go(target);
-  });
+  }else{
+    location.assign(target);
+  }
 },true);
 function prefetch(e){
   var el=switcher(e.target);if(!el||el.id==='langBtn')return;
