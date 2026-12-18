@@ -6,14 +6,33 @@
 var cache=Object.create(null),ready=Object.create(null),busy=false;
 var current=location.pathname;
 var PREF_KEYS=['mode','calm','theme','bl','fs','ls'];
+var LANGS=['en','ja','zh-tw'];
 function fileOf(p){var f=p.split('/').pop();return f||'index.html';}
-function isJa(){return location.pathname.indexOf('/ja/')>-1;}
-function rootDir(){var p=location.pathname,i=p.indexOf('/ja/');return i>-1?p.slice(0,i+1):p.replace(/[^/]*$/,'');}
+function currentLang(){
+  var p=location.pathname;
+  if(p.indexOf('/ja/')>-1||p.endsWith('/ja'))return 'ja';
+  if(p.indexOf('/zh-tw/')>-1||p.endsWith('/zh-tw'))return 'zh-tw';
+  return 'en';
+}
+function rootDir(){
+  var p=location.pathname;
+  var jaIdx=p.indexOf('/ja/');
+  var twIdx=p.indexOf('/zh-tw/');
+  if(jaIdx>-1)return p.slice(0,jaIdx+1);
+  if(twIdx>-1)return p.slice(0,twIdx+1);
+  return p.replace(/[^/]*$/,'');
+}
 function counterpart(lang){
   var f=fileOf(location.pathname);
-  if(location.protocol==='file:')return lang==='ja'?'ja/'+f:'../'+f;
+  if(location.protocol==='file:'){
+    if(lang==='ja')return 'ja/'+f;
+    if(lang==='zh-tw')return 'zh-tw/'+f;
+    return '../'+f;
+  }
   var r=rootDir();
-  return lang==='ja'?r+'ja/'+f:r+f;
+  if(lang==='ja')return r+'ja/'+f;
+  if(lang==='zh-tw')return r+'zh-tw/'+f;
+  return r+f;
 }
 function resolve(u){try{return new URL(u,location.href);}catch(e){return null;}}
 function keyOf(u){var a=resolve(u);return a?a.origin+a.pathname:null;}
@@ -74,9 +93,13 @@ function adoptBody(doc){
   window.scrollTo(0,Math.min(y,max));
 }
 function warm(){
-  var key=keyOf(counterpart(isJa()?'en':'ja'));
-  if(!key)return;
-  probe(key).then(function(ok){if(ok)load(key).catch(function(){});});
+  var cur=currentLang();
+  for(var i=0;i<LANGS.length;i++){
+    if(LANGS[i]===cur)continue;
+    var key=keyOf(counterpart(LANGS[i]));
+    if(!key)continue;
+    probe(key).then(function(ok,k){if(ok)load(k).catch(function(){});}.bind(null,key)).catch(function(){});
+  }
 }
 function go(target,opts){
   opts=opts||{};
@@ -91,7 +114,7 @@ function go(target,opts){
     adoptHead(doc);adoptBody(doc);
     if(opts.push!==false)history.pushState({cr:nav},'',nav);
     current=pathOf(target);
-    var detail={url:nav,lang:isJa()?'ja':'en',claimed:false};
+    var detail={url:nav,lang:currentLang(),claimed:false};
     var evt=new CustomEvent('cr:page',{cancelable:true,detail:detail});
     document.dispatchEvent(evt);
     var claimed=evt.defaultPrevented||detail.claimed===true;
@@ -106,19 +129,29 @@ function go(target,opts){
   });
 }
 function targetFor(el){
+  /* Language menu links carry their own href */
+  if(el.tagName==='A'&&el.closest('.lang-menu'))return el.href;
   var explicit=el.getAttribute?el.getAttribute('data-lang-href'):null;
-  return explicit||counterpart(isJa()?'en':'ja');
+  return explicit||counterpart('en');
 }
-function switcher(node){return node&&node.closest?node.closest('#langBtn,[data-lang-link]'):null;}
+function switcher(node){
+  return node&&node.closest?node.closest('.lang-menu a,#langBtn,[data-lang-link]'):null;
+}
 document.addEventListener('click',function(e){
   if(window.CR_PAGE_READY!==true)return;
   var el=switcher(e.target);if(!el)return;
+  /* The langBtn itself just toggles the menu; let app.js handle it */
+  if(el.id==='langBtn')return;
   var target=targetFor(el),key=keyOf(target);
-  if(!key||ready[key]!==true)return;
-  e.preventDefault();e.stopImmediatePropagation();go(target);
+  if(!key)return;
+  probe(key).then(function(ok){
+    if(!ok)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    go(target);
+  });
 },true);
 function prefetch(e){
-  var el=switcher(e.target);if(!el)return;
+  var el=switcher(e.target);if(!el||el.id==='langBtn')return;
   var key=keyOf(targetFor(el));if(!key)return;
   probe(key).then(function(ok){if(ok)load(key).catch(function(){});});
 }
