@@ -380,6 +380,20 @@ footer a{color:var(--accent);text-decoration:none;font-size:12.5px;font-weight:6
 :root[lang="ja"] h2{font-size:clamp(1.5rem,2.7vw,2.1rem);line-height:1.35}
 :root[lang="ja"] .lede{line-height:1.95}
 :root[lang="ja"] .ethos b{font-size:18px}
+/* Language dropdown */
+.lang-wrap{position:relative;display:inline-flex}
+.lang-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:130px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:var(--shadow);z-index:50;display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .2s,transform .2s}
+.lang-menu.on{opacity:1;transform:none;pointer-events:auto}
+.lang-menu a{display:block;padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;transition:all .15s;white-space:nowrap}
+.lang-menu a:hover{background:var(--accent-soft);color:var(--ink)}
+.lang-menu a.on{color:var(--accent);background:var(--accent-soft)}
+:root[data-mode="dark"] .lang-menu{background:var(--card-2);border-color:var(--line)}
+/* zh-TW typography adjustments (mirror the ja rules) */
+:root[lang="zh-TW"] h1,:root[lang="zh-TW"] h2,:root[lang="zh-TW"] .feat h3,:root[lang="zh-TW"] .shelf h3,:root[lang="zh-TW"] .diag h3,:root[lang="zh-TW"] .plat h3,:root[lang="zh-TW"] .xcard h3,:root[lang="zh-TW"] .ethos b,:root[lang="zh-TW"] .drawer a.dlink .t,:root[lang="zh-TW"] .shot figcaption{font-family:var(--font-min)}
+:root[lang="zh-TW"] h1{font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:1.24;letter-spacing:0}
+:root[lang="zh-TW"] h2{font-size:clamp(1.5rem,2.7vw,2.1rem);line-height:1.35}
+:root[lang="zh-TW"] .lede{line-height:1.95}
+:root[lang="zh-TW"] .ethos b{font-size:18px}
 @media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
 @media (max-width:900px){.brand .sub{display:none}}
 @media (max-width:560px){.brand b{font-size:15px}.btn{padding:9px 13px;font-size:12.5px}.btn-sm{padding:6px 12px}.spec-controls{grid-template-columns:1fr}.sampler .head .seg{width:100%}.tate{gap:calc(var(--sl,1.9)*7px);padding:16px}#toTop{right:12px;bottom:12px}.device-frame{border-radius:22px;padding:14px 6px 8px}.device-frame::before{width:32px;height:3px;top:6px}.device-screen{border-radius:15px}.shot figcaption{font-size:13px}.hero-title{--mark:132px}.hero-mark-slot{padding:5px;border-radius:18px}.stage{padding:18px}.ethos{padding:18px}.sampler{padding:18px}.diag{padding:18px}.feat{padding:18px}.shelf{padding:18px}.plat{padding:20px}.xcard{padding:18px}.specs td{padding:10px 14px}}
