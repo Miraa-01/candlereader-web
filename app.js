@@ -183,7 +183,7 @@ function applyChrome(){
   const page=document.body.dataset.page;
   const lb=$('langBtn');
   if(lb){
-    const codes={en:'EN',ja:'JA','zh-tw':'繁'};
+    const codes={en:'EN',ja:'日本語','zh-tw':'繁中'};
     lb.textContent=codes[LANG];
     lb.title=t('langBtn');
     lb.setAttribute('aria-label',t('langBtn'));
@@ -211,7 +211,7 @@ function makePrefs(){
   const lang=document.createElement('button');
   lang.type='button';lang.id='langBtn';lang.className='prefs-btn lang';
   lang.setAttribute('aria-expanded','false');lang.setAttribute('aria-haspopup','true');
-  const codes={en:'EN',ja:'JA','zh-tw':'繁'};
+  const codes={en:'EN',ja:'日本語','zh-tw':'繁中'};
   lang.textContent=codes[LANG];
   const menu=document.createElement('div');
   menu.id='langMenu';menu.className='lang-menu';menu.hidden=true;menu.setAttribute('role','menu');
