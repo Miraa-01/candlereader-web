@@ -9,7 +9,7 @@ var r=document.documentElement;r.setAttribute('data-mode',m);
 var c=q.has('calm')?q.get('calm')==='1':!(p&&p.calm===false);if(c)r.classList.add('calm');}catch(e){}})();</script>
 <style>html{background:#F4EFF4}html[data-mode="dark"]{background:#14111C}</style>
 <title>日文排版 — 振假名、直書與辭典 | CandleReader</title>
-<meta name="description" content="了解CandleReader如何設定頁面：注音伴隨文字、由右至左的直行欄位，以及可在瀏覽器中試用的彈出式辭典。">
+<meta name="description" content="了解CandleReader如何設定頁面：振假名伴隨文字、由右至左的直行欄位，以及可在瀏覽器中試用的彈出式辭典。">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="author" content="DucknGoose"><meta name="application-name" content="CandleReader">
 <meta name="apple-mobile-web-app-title" content="CandleReader">
@@ -21,7 +21,7 @@ var c=q.has('calm')?q.get('calm')==='1':!(p&&p.calm===false);if(c)r.classList.ad
 <link rel="alternate" hreflang="x-default" href="https://candlereader.app/typography.html">
 <meta property="og:type" content="article"><meta property="og:site_name" content="CandleReader">
 <meta property="og:title" content="日文排版 — 振假名、直書與辭典 | CandleReader">
-<meta property="og:description" content="注音伴隨文字、由右至左的直行欄位，以及可在瀏覽器中試用的彈出式辭典。">
+<meta property="og:description" content="振假名伴隨文字、由右至左的直行欄位，以及可在瀏覽器中試用的彈出式辭典。">
 <meta property="og:url" content="https://candlereader.app/zh-tw/typography.html">
 <meta property="og:image" content="https://candlereader.app/image_icon.png">
 <meta property="og:image:alt" content="CandleReader — 水彩火焰與翻開的書本">
@@ -30,7 +30,7 @@ var c=q.has('calm')?q.get('calm')==='1':!(p&&p.calm===false);if(c)r.classList.ad
 <meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="日文排版 — 振假名、直書與辭典 | CandleReader">
-<meta name="twitter:description" content="注音伴隨文字、由右至左的直行欄位，以及可在瀏覽器中試用的彈出式辭典。">
+<meta name="twitter:description" content="振假名伴隨文字、由右至左的直行欄位，以及可在瀏覽器中試用的彈出式辭典。">
 <meta name="twitter:image" content="https://candlereader.app/image_icon.png">
 <link rel="icon" type="image/png" sizes="480x480" href="/image_icon_small.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,7 @@ var c=q.has('calm')?q.get('calm')==='1':!(p&&p.calm===false);if(c)r.classList.ad
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json" id="cr-ld">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebPage","@id":"https://candlereader.app/zh-tw/typography.html#webpage","url":"https://candlereader.app/zh-tw/typography.html","name":"日文排版 — 振假名、直書與辭典 | CandleReader","description":"了解CandleReader如何設定頁面：注音伴隨文字、由右至左的直行欄位，以及可在瀏覽器中試用的彈出式辭典。","inLanguage":"zh-TW","isPartOf":{"@type":"WebSite","@id":"https://candlereader.app/#website","url":"https://candlereader.app/","name":"CandleReader"}},
+{"@type":"WebPage","@id":"https://candlereader.app/zh-tw/typography.html#webpage","url":"https://candlereader.app/zh-tw/typography.html","name":"日文排版 — 振假名、直書與辭典 | CandleReader","description":"了解CandleReader如何設定頁面：振假名伴隨文字、由右至左的直行欄位，以及可在瀏覽器中試用的彈出式辭典。","inLanguage":"zh-TW","isPartOf":{"@type":"WebSite","@id":"https://candlereader.app/#website","url":"https://candlereader.app/","name":"CandleReader"}},
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://candlereader.app/zh-tw/"},{"@type":"ListItem","position":2,"name":"排版","item":"https://candlereader.app/zh-tw/typography.html"}]}
 ]}
 </script>
@@ -87,7 +87,7 @@ var c=q.has('calm')?q.get('calm')==='1':!(p&&p.calm===false);if(c)r.classList.ad
   <div class="sec-head" data-reveal><p class="eyebrow">排版與工具 · 組版</p><h2>頁面的運作方式</h2><p class="lede">閱讀體驗的示意圖，加上可輕點操作的辭典樣本。它們僅說明運作方式——實際的應用程式比任何網頁所能呈現的都要豐富得多。</p></div>
   <div class="diag-grid">
     <article class="diag" data-reveal>
-      <h3>注音伴隨文字</h3>
+      <h3>振假名伴隨文字</h3>
       <div class="box snug"><span class="tag">自動注音</span><div class="ruby-demo"><span class="v"><ruby>猫<rt>ねこ</rt></ruby></span></div></div>
       <ul class="anatomy"><li><i class="k-base"></i>基底文字——您實際閱讀的漢字</li><li><i class="k-read"></i>注音——位在右側，獨立呈現</li></ul>
       <p class="cap">日文閱讀採用直書，讀音始終位於欄位旁，絕不在上方或下方。它會自動出現——無需開啟任何設定。</p>
@@ -107,7 +107,7 @@ var c=q.has('calm')?q.get('calm')==='1':!(p&&p.calm===false);if(c)r.classList.ad
       <div class="box"><span class="tag">查詢</span>
         <ol class="flow">
           <li><b>輕點任何字詞或漢字</b><span>頁面會在原處識別選取內容</span></li>
-          <li><b>彈出式釋義出現</b><span>日文定義，或針對普通書籍的英日辭典</span></li>
+          <li><b>彈出式釋義出現</b><span>日文定義，或針對一般書籍的英日辭典</span></li>
           <li><b>關閉並繼續閱讀</b><span>您的位置、主題和頁面都不會移動</span></li>
         </ol>
       </div>
